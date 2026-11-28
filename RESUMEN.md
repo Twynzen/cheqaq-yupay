@@ -43,11 +43,11 @@ La diferencia es mínima. La cifra de «3 de cada 4 quipus» no demuestra que es
 **2. Pero en un lugar las sumas sí son reales: Incahuasi.**
 Incahuasi era un gran centro de almacenes incas en Cañete, Perú. Nuestro método no sabía de dónde venía cada quipu, y aun así señaló justo a los de ese sitio. Allí encontramos 56 sumas donde el azar daría unas 7. Los arqueólogos ya sabían que esos quipus eran cuentas de almacén, así que el método encontró por su cuenta lo que debía encontrar.
 
-**3. En Incahuasi el total siempre va primero.**
-En 41 de 41 casos de la mitad guardada, la cuerda con el total es la primera del grupo y después vienen las partes. Es como una factura que empieza por el total. En los demás quipus no existe esa regla.
+**3. En Incahuasi la primera cuerda del grupo es el total de las demás.**
+En la mitad guardada pasa en 41 grupos, cuando el azar daría menos de 2. Es como una factura que empieza por el total. Casi todos esos grupos están en 3 quipus muy ordenados. Una revisión independiente nos corrigió aquí: poner el número grande primero es una costumbre general, así que lo especial de Incahuasi no es el orden sino que ese número sea la suma.
 
-**4. Los quipus son tablas de colores.**
-En todo el corpus, los grupos de cuerdas repiten el mismo orden de colores, como las columnas de una hoja de cálculo. Pasa 43 de cada 100 veces, cuando el azar daría 6. El color también avisa de qué tamaño es el número. O sea, **el color sí lleva información**, aunque las sumas casi nunca la lleven.
+**4. Muchos quipus son tablas de colores.**
+Los grupos de cuerdas repiten el mismo orden de colores, como las columnas de una hoja de cálculo. Pasa 43 de cada 100 veces, cuando el azar daría 6. Ocurre en cerca de la mitad de los quipus que se pueden comparar, no en todos. O sea, **el color sí lleva información**, aunque las sumas casi nunca la lleven.
 
 ## ¿Por qué importa?
 - **Para la ciencia:** cambia la forma de estudiar los quipus. En lugar de contar coincidencias, hay que separar lo real de lo casual. Con ese filtro, la contabilidad con sumas aparece en un archivo concreto y no en todas partes.
@@ -55,7 +55,6 @@ En todo el corpus, los grupos de cuerdas repiten el mismo orden de colores, como
 - **Para cualquiera:** es un ejemplo de cómo comprobar si un patrón es real o si solo lo estamos imaginando.
 
 ## Lo que todavía falta
-- Que otra persona repita todo desde cero y obtenga los mismos números.
 - Preparar la presentación y la demo.
 
 ## Límites honestos

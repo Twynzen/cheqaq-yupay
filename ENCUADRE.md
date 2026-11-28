@@ -22,7 +22,7 @@ Borrador v2, 27 nov 2026. Lo revisa John Fallas. Las citas sin marca están veri
 ### El archivo de Incahuasi
 - **Qué es.** Urton y Chu (2015, «Accounting in the King's Storehouse: The Inkawasi Khipu Archive», *LAQ* 26(4): 512–529, DOI 10.7183/1045-6635.26.4.512) describen los quipus excavados en los almacenes de Inkawasi (Cañete), junto a ají, maní y frijol.
 - **La fórmula.** En 2019 (*LAQ* 30(1): 1–16, DOI 10.1017/laq.2018.64) proponen que primero va un número grande, el total del depósito; después un «número fijo» y otros números que suman ese total. Leen el número fijo como un impuesto.
-- **Qué encontramos nosotros.** Nuestro análisis, sin usar la procedencia, encuentra la aritmética intencional justo en ese archivo, con el total en primera posición en 71 de 74 grupos. Ver `RESULTADOS.md`.
+- **Qué encontramos nosotros.** Nuestro análisis, sin usar la procedencia, encuentra la aritmética intencional justo en ese archivo: en 71 grupos la primera cuerda es la suma de las demás, frente a unos 5 con un nulo que ya descuenta la costumbre de poner el valor mayor primero. Ver `RESULTADOS.md`.
 - **Puruchuco no es evaluable.** En el corpus del reto solo 4 quipus tienen esa procedencia.
 
 ## 4. Qué datos tenemos y qué cuidamos

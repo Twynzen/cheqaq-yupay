@@ -7,9 +7,10 @@ Actualizado: sábado 28 nov 2026, madrugada (hora de Colombia). **La confirmaci�
 ## 0. Resumen en 5 líneas (para checkpoints)
 1. **Pregunta (nivel 3):** las «relaciones de suma» de los khipus (71–74 % en la literatura), ¿superan lo que produce la **misma búsqueda** en khipus barajados?
 2. **Respuesta confirmada:** no. Con la aproximación KFG, el 33,5 % de los khipus tiene sumas frente al 30,6 % de los barajados. Fuera de un sitio, las sumas adyacentes son 488 reales frente a 484,8 esperadas por azar.
-3. **Hallazgo:** las sumas reales se concentran en **Incahuasi**, los almacenes incas de Cañete. Allí hay 56 sumas frente a 7,5 esperadas, y la hipótesis se registró antes de leer la confirmación (Fisher p = 2,9 × 10⁻⁴). En **41 de 41 grupos el total va en la primera cuerda**. El método no usa la procedencia y recupera a ciegas la fórmula contable de Urton y Chu (2019).
-4. **Estructura general:** el color y la posición forman una **tabla**, y esto se replica en las dos mitades. Los grupos vecinos repiten el orden de colores un 43 % de las veces frente al 6,5 % del azar. El color marca los límites de grupo y predice la magnitud.
-5. **Límites:** el reto solo trae cuerdas de nivel 1, y la potencia con 1 suma por khipu es del 19 %. F2a es inconsistente entre las dos mitades.
+3. **Hallazgo:** las sumas reales se concentran en **Incahuasi**, los almacenes incas de Cañete. Allí hay 56 sumas frente a 7,5 esperadas (Fisher p = 2,9 × 10⁻⁴; en descubrimiento, p = 2 × 10⁻⁶). En 41 grupos la primera cuerda es la suma de las demás, frente a 1,7 con un nulo estricto; 40 de ellos están en 3 quipus. El método no usa la procedencia y recupera la fórmula contable de Urton y Chu (2019).
+4. **Estructura:** en cerca de la mitad de los quipus comparables, los grupos vecinos repiten el orden de colores (43 % frente al 6,5 % del azar). El color marca los límites de grupo.
+4b. **Auditoría adversarial hecha:** corrigió el p de «el total primero», rebajó «todo el corpus» y detectó que el registro de la hipótesis de Incahuasi y la primera corrida de confirmación están separados por segundos. Ver `RESULTADOS.md` §5. La reproducción desde cero va en 8 corridas idénticas y sigue en curso.
+5. **Límites:** el reto solo trae cuerdas de nivel 1, y la potencia con 1 suma por khipu es del 18–19 %. F2a es inconsistente entre las dos mitades.
 
 ## 1. La apuesta
 Medimos **cuántas sumas sobreviven** cuando se repite exactamente la misma búsqueda sobre khipus nulos. Los nulos tienen los mismos valores y los mismos vacíos en otro orden; también hay un nulo que mantiene los valores dentro de cada grupo. Si casi todo es azar, eso mismo es el hallazgo: **la prevalencia citada de las sumas no distingue regularidad de coincidencia**. Las pocas fichas que sí superan el nulo después de la corrección son los candidatos reales del nivel 2.
@@ -28,7 +29,10 @@ Medimos **cuántas sumas sobreviven** cuando se repite exactamente la misma bús
 | Protocolo v5 (color, sitio), v6 (posición, gramática de color, tabla) y v7 (Incahuasi) | ✅ |
 | **Confirmación, una sola vez, con el protocolo congelado** | ✅ `RESULTADOS.md` |
 | Ranking de 5 candidatas | ✅ `RESULTADOS.md` §3 |
-| **Siguiente:** auditoría adversarial, reproducción desde cero, README, AI_USAGE, slides y demo | ⏳ |
+| Auditoría adversarial | ✅ `RESULTADOS.md` §5 |
+| Reproducción desde cero | ⏳ 8 corridas idénticas; el resto en curso |
+| README y AI_USAGE | ✅ |
+| **Siguiente:** slides, demo y ensayo del pitch | ⏳ |
 
 ## 3. Pruebas automáticas: 24/24 pasan (las 12 de abajo, más 5 de color y F3 y 7 de v6) (`python -I -m pytest -q tests`)
 1. Sumas simples hacia atrás y hacia adelante.
