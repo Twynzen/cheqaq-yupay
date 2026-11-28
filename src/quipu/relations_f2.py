@@ -28,7 +28,7 @@ def f2a_count(V: np.ndarray, groups: list[np.ndarray]) -> np.ndarray:
     Bn, n = V.shape
     if not groups:
         return np.zeros(Bn, dtype=np.int32)
-    G = np.stack([V[:, idx].sum(axis=1) for idx in groups], axis=1)          # (B, g), NaN si incompleto
+    G = np.stack([np.where((V[:, idx] > 0).sum(axis=1) >= 2, V[:, idx].sum(axis=1), np.nan) for idx in groups], axis=1)  # v3: >=2 no nulos
     member = np.zeros((len(groups), n), bool)
     for k, idx in enumerate(groups):
         member[k, idx] = True
@@ -55,7 +55,7 @@ def f2b_count(V: np.ndarray, groups: list[np.ndarray], seed: int = 99) -> np.nda
             continue
         r = rng.integers(1, int(_P) - 1, m).astype(np.int64)
         M = np.stack([V[:, idx] for idx in gs], axis=1)                       # (B, g, m)
-        ok = np.isfinite(M).all(axis=2)                                        # (B, g)
+        ok = np.isfinite(M).all(axis=2) & (np.nan_to_num(M).sum(axis=2) > 0)      # (B, g); v3: grupo no todo cero
         X = np.where(np.isfinite(M), M, 0).astype(np.int64) % _P
         H = (X * r[None, None, :] % _P).sum(axis=2) % _P                       # (B, g)
         g = len(gs)
@@ -74,7 +74,7 @@ def f2b_reference(v: np.ndarray, groups: list[np.ndarray]) -> int:
     cnt = 0
     for a, A in enumerate(groups):
         va = v[A]
-        if not np.isfinite(va).all():
+        if not np.isfinite(va).all() or va.sum() <= 0:
             continue
         found = False
         for b, Bi in enumerate(groups):
@@ -82,7 +82,7 @@ def f2b_reference(v: np.ndarray, groups: list[np.ndarray]) -> int:
                 if found or b >= c or a in (b, c) or len(Bi) != len(A) or len(Ci) != len(A):
                     continue
                 vb, vc = v[Bi], v[Ci]
-                if np.isfinite(vb).all() and np.isfinite(vc).all() and (va == vb + vc).all():
+                if np.isfinite(vb).all() and np.isfinite(vc).all() and vb.sum() > 0 and vc.sum() > 0 and (va == vb + vc).all():
                     found = True
         cnt += found
     return cnt
@@ -91,7 +91,7 @@ def f2b_reference(v: np.ndarray, groups: list[np.ndarray]) -> int:
 def f2a_reference(v: np.ndarray, groups: list[np.ndarray]) -> int:
     hit = set()
     for idx in groups:
-        if not np.isfinite(v[idx]).all():
+        if not np.isfinite(v[idx]).all() or (v[idx] > 0).sum() < 2:
             continue
         t = v[idx].sum()
         for i in range(len(v)):

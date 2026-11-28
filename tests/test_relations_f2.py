@@ -26,7 +26,7 @@ def test_equivalence_random():
         g = int(rng.integers(2, 7))
         sizes = rng.integers(2, 4, g)
         gr = np.concatenate([[f"g{k}"] * s for k, s in enumerate(sizes)] + [[""] * int(rng.integers(0, 3))])
-        v = rng.integers(1, 6, len(gr)).astype(float)
+        v = rng.integers(0, 6, len(gr)).astype(float)
         v[rng.random(len(v)) < 0.1] = np.nan
         gs = groups_of(gr)
         assert f2a_count(v, gs)[0] == f2a_reference(v, gs)

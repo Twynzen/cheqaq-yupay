@@ -17,6 +17,8 @@ def _windows(V: np.ndarray, L: int):
     P[:, 1:] = np.cumsum(X, axis=1)
     K = np.zeros((B, n + 1), dtype=np.int32)
     K[:, 1:] = np.cumsum(known, axis=1)
+    Z = np.zeros((B, n + 1), dtype=np.int32)
+    Z[:, 1:] = np.cumsum(known & (X > 0), axis=1)  # v3: al menos 2 sumandos no nulos
     sp = np.full((B, n), np.nan)
     vp = np.zeros((B, n), bool)
     sn = np.full((B, n), np.nan)
@@ -24,10 +26,10 @@ def _windows(V: np.ndarray, L: int):
     if n > L:
         i = np.arange(L, n)  # bloque previo i-L .. i-1
         sp[:, i] = P[:, i] - P[:, i - L]
-        vp[:, i] = (K[:, i] - K[:, i - L]) == L
+        vp[:, i] = ((K[:, i] - K[:, i - L]) == L) & ((Z[:, i] - Z[:, i - L]) >= 2)
         j = np.arange(0, n - L)  # bloque siguiente j+1 .. j+L
         sn[:, j] = P[:, j + L + 1] - P[:, j + 1]
-        vn[:, j] = (K[:, j + L + 1] - K[:, j + 1]) == L
+        vn[:, j] = ((K[:, j + L + 1] - K[:, j + 1]) == L) & ((Z[:, j + L + 1] - Z[:, j + 1]) >= 2)
     return sp, vp, sn, vn
 
 
@@ -72,6 +74,6 @@ def sum_cords_reference(v, lmax=12, tol=0.0):
                 if idx[0] < 0 or idx[-1] >= n:
                     continue
                 w = [v[k] for k in idx]
-                if all(np.isfinite(w)) and abs(v[i] - sum(w)) <= tol:
+                if all(np.isfinite(w)) and sum(x > 0 for x in w) >= 2 and abs(v[i] - sum(w)) <= tol:
                     res[i] = True
     return res

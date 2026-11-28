@@ -29,7 +29,7 @@ def test_equivalence_with_reference():
     rng = np.random.default_rng(0)
     for _ in range(300):
         n = int(rng.integers(2, 25))
-        v = rng.integers(1, 12, n).astype(float)
+        v = rng.integers(0, 12, n).astype(float)  # incluye ceros (S1)
         v[rng.random(n) < 0.2] = nan
         for tol in (0, 1):
             assert (sum_cord_matrix(v, 6, tol)[0] == sum_cords_reference(v, 6, tol)).all()
@@ -57,3 +57,9 @@ def test_huanuco_qu10001_official_model():
     est = sum(int(r["valor"]) for r in rows if r["tramo_comparado"] == "estatal")
     loc = sum(int(r["valor"]) for r in rows if r["tramo_comparado"] == "local")
     assert (est, loc) == (2000, 1880)
+
+
+def test_trivial_zero_relations_excluded():
+    v = np.array([5, 5, 0, 0, 0.0])
+    h = sum_cord_matrix(v, lmax=4)[0]
+    assert not h.any()  # 5 = 5+0 y 0 = 0+0 son triviales

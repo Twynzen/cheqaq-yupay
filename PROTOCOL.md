@@ -56,3 +56,12 @@ El motivo es que el piloto F1 en descubrimiento no mostró exceso. Como las suma
 - Los grupos son los `grupo_uid` resueltos; los no resueltos se ignoran.
 - Nulos N1 y N2, B = 999, p = (k+1)/(B+1), corrección BH q = 0,05, igual que en v1.
 - Ambas familias se evalúan en confirmación una sola vez, junto con F1. El resultado principal es el conjunto {F1, F2a, F2b} × N1, con Bonferroni ×3 sobre los tests agregados.
+
+## v3 — Relaciones no triviales (viernes ~21:10, antes de confirmación)
+El motivo es que, bajo S1 (vacío = 0), aparecen relaciones triviales como x = x + 0 o 0 = 0 + 0. Esas relaciones se agrupan donde se agrupan los vacíos y podrían inflar el exceso. Desde v3 se exige:
+
+- **F1:** el bloque sumado tiene al menos 2 sumandos mayores que 0.
+- **F2a:** el grupo tiene al menos 2 valores mayores que 0.
+- **F2b:** A, B y C tienen suma mayor que 0.
+
+En el análisis principal (sin ceros, todos los valores ≥ 1) estas condiciones no cambian nada. Solo afectan a S1. B por ficha = 9.999, para que BH pueda detectar algo, ya que con B = 199 el p mínimo es 0,005.
