@@ -17,7 +17,7 @@ Las 10 slides. Se añaden la fórmula de Incahuasi (slide 6), el color (slide 7)
 - **Daniel:** pregunta, método, resultados 1 y 2, auditoría.
 - **John:** marco etnohistórico de Incahuasi (Urton y Chu 2015 y 2019), color (Radicati, Hyland, Clindaniel), límites.
 
-## Diez preguntas difíciles
+## Once preguntas difíciles
 1. **«Que Incahuasi es contable ya estaba publicado.»** Sí, y por eso sirve de control. Lo nuevo es el método: lo recupera sin usar la procedencia y muestra que fuera de ahí las sumas vecinas no superan el azar.
 2. **«¿Registraron la hipótesis de Incahuasi antes de mirar la confirmación?»** No lo podemos demostrar: hay 16 segundos entre la primera corrida y el commit. El desglose por sitio se calculó después. El efecto ya estaba en la primera mitad (p = 2 × 10⁻⁶) y se repitió en la segunda (p = 0,0003).
 3. **«¿Están diciendo que el Khipu Field Guide se equivoca?»** No. Decimos que su porcentaje no distingue por sí solo lo intencional de lo casual. Además, nuestros criterios son una aproximación a los suyos y solo tenemos cuerdas de nivel 1.
@@ -28,9 +28,12 @@ Las 10 slides. Se añaden la fórmula de Incahuasi (slide 6), el color (slide 7)
 8. **«F2a dio exceso en confirmación.»** Sí: 453 frente a 294. No lo hubo en la otra mitad y se concentra en pocos quipus de Leymebamba. Lo declaramos no concluyente, y decimos que esa decisión fue posterior a ver los datos.
 9. **«¿Cuánto hizo la IA?»** El código, el protocolo, los análisis y la redacción. Nosotros dirigimos, decidimos y revisamos. Está en `AI_USAGE.md`. La IA trabajó con conteos agregados, no con filas del corpus.
 10. **«¿Qué harían con una semana más?»** Aplicar el mismo método a torsión, tipo de nudo y fibra; pedir las subsidiarias; y cotejar las candidatas con el Open Khipu Repository.
+11. **«¿Se hacían cálculos en los quipus?»** Nuestros datos no dicen dónde se calculaba. Dicen que las sumas registradas en cuerdas vecinas solo superan el azar en Incahuasi. Eso es compatible con la idea de que el quipu guardaba resultados y el cálculo se hacía aparte, por ejemplo en una yupana, pero no lo demuestra.
 
 ## Lo que pide la organización para el pitch (reglas del sábado)
 3 minutos de exposición y 2 de preguntas. Piden tres cosas: cómo funciona el producto, qué técnicas se usaron y **cómo se ve el quipu en la solución**. Las variables sugeridas son valor, posición y color: son exactamente las nuestras.
+
+Respuestas de la organización (Discord, sáb 28 nov, 17:09): citar códigos de quipu y conteos agregados en el repositorio público está permitido y es lo esperado; los valores que se muestren deben ser reales; slides y video se entregan por un formulario de Google.
 
 ## Guion del video de demo (2 min 30 s, grabando la pantalla)
 Abrir `reports/private/demo.html` en el navegador a pantalla completa.
