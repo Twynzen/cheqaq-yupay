@@ -12,6 +12,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("db"); ap.add_argument("out")
 ap.add_argument("--B", type=int, default=999); ap.add_argument("--seed", type=int, default=20261128)
 ap.add_argument("--ncross", type=int, default=20)
+ap.add_argument("--minsite", type=int, default=5)  # v5 = 5; otros valores = exploratorio post hoc
 a = ap.parse_args()
 
 con = sqlite3.connect(f"file:{a.db}?mode=ro", uri=True)
@@ -19,7 +20,7 @@ proc = dict(con.execute("select codigo_qu, procedencia from quipus"))
 fichas = [f for f in load_fichas(a.db) if f.n_known >= 5 and proc.get(f.qu)]
 site = np.array([proc[f.qu] for f in fichas])
 sites, cnt = np.unique(site, return_counts=True)
-big_sites = set(sites[cnt >= 5].tolist())
+big_sites = set(sites[cnt >= a.minsite].tolist())
 elig = [i for i in range(len(fichas)) if site[i] in big_sites]
 rng = np.random.default_rng(a.seed)
 xv = {i: x_values(fichas[i].valor) for i in range(len(fichas))}

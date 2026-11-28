@@ -60,6 +60,17 @@ Medimos **cuántas sumas sobreviven** cuando se repite exactamente la misma bús
 | F2b grupo = grupo + grupo | S0 | 201 | 2,0 % | 1,5 % | 14 / 8 | +6 (−1 a +17) | 0 |
 | **KFG réplica** | S1 | 256 | **37,1 %** | **33,8 %** | 208 / 192 | +16 (−9 a +42) | 0 |
 
+### v5 (sábado 28, ~00:30): color y experimento natural
+| Test | Datos | Real | Azar | p | Lectura |
+|---|---|---|---|---|---|
+| **A1:** ¿las sumas caen donde el color «marca»? | Descubrimiento, 485 relaciones | 70,5 % | 70,3 % (IC 66–74 %) | 0,46 | **No.** Las sumas reales no se alinean con el color más que las sumas por azar |
+| **A2:** ¿el cambio de color marca el límite de grupo? | Descubrimiento, 2.645 límites | 72,0 % de los límites con cambio | 54,7 % | 0,001, el mínimo posible con B = 999 | **Sí, con fuerza.** D = 0,24 frente a 0,04 del azar. El color es un marcador de grupo, ahora medido contra el azar |
+| **F3:** ¿khipus del mismo sitio ligados por sumas (archivo)? | 267 fichas en 15 sitios, 10.750 pares | 0,266 coincidencias por par | 0,271 | 0,59 | **No.** En ningún sitio hay un exceso significativo. El control con sitios distintos también es nulo (p = 0,57) |
+
+- **Qué se deduce.** El color organiza **grupos**: es una variable estructural muy por encima del azar. Pero las **sumas** no siguen al color. Como las sumas apenas superan al azar, esto es coherente con que la mayoría sean coincidencias.
+- **Puruchuco no es evaluable en este corpus.** Son 4 QU con procedencia «Puruchuco», y los otros 19 del museo vienen de Huaquerones (razón 0,83, p = 0,73).
+- Detalle de cada decisión en `DECISIONES.md`.
+
 **Lectura provisional:**
 - La fracción de khipus con sumas es casi la misma en los datos reales que en los barajados.
 - En el agregado no hay exceso significativo en ninguna familia.
