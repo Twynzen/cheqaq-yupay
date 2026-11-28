@@ -166,3 +166,9 @@ El ranking combina tres criterios:
 3. Correlación T1 de la ficha.
 
 Se reporta además su procedencia. El ranking es descriptivo.
+
+## v7 — Hipótesis de sitio: Incahuasi (sábado 28, ~01:15; registrada antes de leer ningún resultado de confirmación)
+- **Qué se vio en descubrimiento.** De las 7 fichas F1 significativas tras BH, 5 tienen procedencia «Incahuasi». De los 33 grupos con la cuerda suma en primera posición (P1), 28 son también de Incahuasi. El método no usa la procedencia.
+- **H-sitio (confirmatoria).** En la partición de confirmación, con F1 × N1 × S0, la proporción de fichas con p < 0,05 es mayor en Incahuasi que en el resto. Se mide con el test exacto de Fisher a una cola. Se reportan además el p combinado de Fisher del estrato Incahuasi y el exceso por estrato.
+- **H-P1-sitio.** P1 (cuerda suma en la primera posición) se reporta en confirmación para Incahuasi y para el resto por separado. La predicción es que el efecto «la suma va primero» se replica en las fichas de Incahuasi de confirmación.
+- **Cómo se lee.** Si se confirma, las relaciones de suma reales se concentran en un archivo administrativo concreto (los depósitos de Incahuasi) y no son un rasgo general del corpus. Sirve además como **control positivo ciego**: el método localiza por sí solo un contexto contable que la arqueología ya reconoce.
