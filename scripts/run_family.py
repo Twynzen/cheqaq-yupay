@@ -12,7 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 import numpy as np  # noqa: E402
 from quipu.data import load_fichas  # noqa: E402
 from quipu.nulls import permute  # noqa: E402
-from quipu.relations import sum_cord_matrix  # noqa: E402
+from quipu.relations import sum_cord_matrix, kfg_sequence, kfg_pp_matrix  # noqa: E402
 from quipu.relations_f2 import groups_of, f2a_count, f2b_count  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -20,7 +20,7 @@ ap.add_argument("db"); ap.add_argument("split"); ap.add_argument("part"); ap.add
 ap.add_argument("--B", type=int, default=999); ap.add_argument("--lmax", type=int, default=12)
 ap.add_argument("--tol", type=float, default=0.0); ap.add_argument("--zero", action="store_true")
 ap.add_argument("--seed", type=int, default=7)
-ap.add_argument("--family", default="F1", choices=["F1", "F2a", "F2b"])
+ap.add_argument("--family", default="F1", choices=["F1", "F2a", "F2b", "KFG"])
 a = ap.parse_args()
 
 fams = set(json.load(open(a.split))[a.part])
@@ -30,24 +30,30 @@ t0 = time.time()
 res = []
 for f in fichas:
     gs = groups_of(f.grupo)
-    if a.family == "F1":
+    valor = f.valor
+    if a.family == "KFG":
+        valor = kfg_sequence(f.valor)
+        if np.isfinite(valor).sum() < 5:
+            continue
+        stat = lambda V: kfg_pp_matrix(V).sum(axis=1)
+    elif a.family == "F1":
         stat = lambda V: sum_cord_matrix(V, a.lmax, a.tol).sum(axis=1)
     elif a.family == "F2a":
         stat = lambda V: f2a_count(V, gs)
     else:
         stat = lambda V: f2b_count(V, gs)
-    if a.family != "F1" and len(gs) < (2 if a.family == "F2a" else 3):
+    if a.family in ("F2a", "F2b") and len(gs) < (2 if a.family == "F2a" else 3):
         continue
-    obs = int(stat(f.valor[None, :])[0])
-    blocks = f.grupo if a.null == "N2" else None
+    obs = int(stat(valor[None, :])[0])
+    blocks = f.grupo if a.null == "N2" and a.family != "KFG" else None
     S = np.zeros(a.B, dtype=np.int32)
-    chunk = 200 if f.n < 300 else 25
+    chunk = 200 if len(valor) < 300 else 20
     for s in range(0, a.B, chunk):
         b = min(chunk, a.B - s)
-        V = permute(f.valor, b, rng, blocks)
+        V = permute(valor, b, rng, blocks)
         S[s:s + b] = stat(V)
     k = int((S >= obs).sum())
-    res.append({"qu": f.qu, "kh": f.kh, "n": f.n, "n_known": f.n_known, "obs": obs,
+    res.append({"qu": f.qu, "kh": f.kh, "n": len(valor), "n_known": int(np.isfinite(valor).sum()), "obs": obs,
                 "null_mean": float(S.mean()), "null_sd": float(S.std()),
                 "null_any": float((S > 0).mean()), "p": (k + 1) / (a.B + 1)})
 el = time.time() - t0

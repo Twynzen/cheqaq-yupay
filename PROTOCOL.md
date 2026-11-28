@@ -65,3 +65,16 @@ El motivo es que, bajo S1 (vacío = 0), aparecen relaciones triviales como x = x
 - **F2b:** A, B y C tienen suma mayor que 0.
 
 En el análisis principal (sin ceros, todos los valores ≥ 1) estas condiciones no cambian nada. Solo afectan a S1. B por ficha = 9.999, para que BH pueda detectar algo, ya que con B = 199 el p mínimo es 0,005.
+
+## v4 — Familia KFG: réplica del Khipu Field Guide (viernes ~21:40, antes de confirmación)
+Es la definición operativa publicada para las sumas colgante-colgante, verificada en khipufieldguide.com por la revisión T1:
+
+- las cuerdas de valor 0 se eliminan, porque las ventanas las saltan;
+- al menos 3 sumandos contiguos;
+- valor suma ≥ 11;
+- ventana de hasta 250 cuerdas;
+- coincidencia exacta.
+
+La familia KFG se ejecuta siempre con S1 (vacío = 0), que es la convención del KFG; no se presenta como análisis bajo nuestra política S0. Su nulo N1 permuta los valores no nulos conocidos dentro de la secuencia comprimida.
+
+El objetivo es comparar la cifra publicada (70,9 % de khipus con alguna relación según KFG; 74 % según Medrano y Khosla) con la cifra que produce la misma búsqueda en khipus nulos. Se evalúa en confirmación una sola vez, como test principal número 4 (Bonferroni ×4).

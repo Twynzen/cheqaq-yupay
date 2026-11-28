@@ -63,3 +63,20 @@ def test_trivial_zero_relations_excluded():
     v = np.array([5, 5, 0, 0, 0.0])
     h = sum_cord_matrix(v, lmax=4)[0]
     assert not h.any()  # 5 = 5+0 y 0 = 0+0 son triviales
+
+
+def test_kfg_replica():
+    from quipu.relations import kfg_sequence, kfg_pp_matrix
+    v = np.array([12, 3, 0, 4, 5, 0, 9.0])  # 12 = 3+4+5 saltando ceros; 9 = 4+5 solo 2 sumandos -> no
+    seq = kfg_sequence(v)
+    h = kfg_pp_matrix(seq)[0]
+    assert h[0] and h.sum() == 1
+
+
+def test_lmin_minval_equivalence():
+    rng = np.random.default_rng(4)
+    for _ in range(200):
+        n = int(rng.integers(3, 30))
+        v = rng.integers(1, 15, n).astype(float)
+        v[rng.random(n) < 0.1] = nan
+        assert (sum_cord_matrix(v, 20, 0, 3, 11)[0] == sum_cords_reference(v, 20, 0, 3, 11)).all()

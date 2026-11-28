@@ -33,12 +33,14 @@ def _windows(V: np.ndarray, L: int):
     return sp, vp, sn, vn
 
 
-def sum_cord_matrix(V: np.ndarray, lmax: int = 12, tol: float = 0.0) -> np.ndarray:
+def sum_cord_matrix(V: np.ndarray, lmax: int = 12, tol: float = 0.0, lmin: int = 2, minval: float = 0.0) -> np.ndarray:
     """(B, n) bool: la cuerda i es cuerda suma (F1) en la réplica b."""
     V = np.atleast_2d(np.asarray(V, dtype=float))
     known = np.isfinite(V)
+    known = known & (np.nan_to_num(V) >= minval)
     hit = np.zeros(V.shape, bool)
-    for L in range(2, lmax + 1):
+    n = V.shape[1]
+    for L in range(lmin, min(lmax, n - 1) + 1):
         sp, vp, sn, vn = _windows(V, L)
         with np.errstate(invalid="ignore"):
             hit |= known & vp & (np.abs(V - sp) <= tol)
@@ -62,14 +64,14 @@ def sum_cord_detail(v: np.ndarray, lmax: int = 12, tol: float = 0.0):
     return out
 
 
-def sum_cords_reference(v, lmax=12, tol=0.0):
+def sum_cords_reference(v, lmax=12, tol=0.0, lmin=2, minval=0.0):
     """Implementación ingenua de referencia (para pruebas de equivalencia)."""
     n = len(v)
     res = np.zeros(n, bool)
     for i in range(n):
-        if not np.isfinite(v[i]):
+        if not np.isfinite(v[i]) or v[i] < minval:
             continue
-        for L in range(2, lmax + 1):
+        for L in range(lmin, lmax + 1):
             for idx in (list(range(i - L, i)), list(range(i + 1, i + 1 + L))):
                 if idx[0] < 0 or idx[-1] >= n:
                     continue
@@ -77,3 +79,16 @@ def sum_cords_reference(v, lmax=12, tol=0.0):
                 if all(np.isfinite(w)) and sum(x > 0 for x in w) >= 2 and abs(v[i] - sum(w)) <= tol:
                     res[i] = True
     return res
+
+
+def kfg_sequence(v: np.ndarray) -> np.ndarray:
+    """Réplica de la convención KFG: se eliminan las cuerdas de valor 0 (las ventanas las saltan).
+    Los NaN restantes (valores no derivables) siguen rompiendo ventanas."""
+    v = np.asarray(v, dtype=float)
+    return v[~(v == 0)]
+
+
+def kfg_pp_matrix(V: np.ndarray) -> np.ndarray:
+    """Suma colgante-colgante tipo Khipu Field Guide sobre la secuencia ya comprimida:
+    >=3 sumandos contiguos no nulos, valor suma >=11, ventana <=250, coincidencia exacta."""
+    return sum_cord_matrix(V, lmax=250, tol=0.0, lmin=3, minval=11)
