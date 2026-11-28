@@ -23,3 +23,6 @@ Claude (Anthropic), usado a través de Claude Code en el equipo de Daniel Castib
 - La mitad de confirmación se leyó una sola vez, con el protocolo congelado.
 - Los resultados que no se sostuvieron están publicados junto a los que sí (`RESULTADOS.md` §2).
 - Todo es reproducible con semillas fijas (`scripts/reproduce.py`).
+
+## Autorización
+Daniel Castiblanco confirmó el 28 nov 2026 que el uso de IA sobre el corpus es válido en la hackatón.

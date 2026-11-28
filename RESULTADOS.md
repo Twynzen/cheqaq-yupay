@@ -4,7 +4,7 @@ Sábado 28 nov 2026, madrugada. La confirmación se ejecutó **una sola vez** co
 
 Las dos mitades son independientes: descubrimiento (256 fichas evaluables) y confirmación (263). Una hipótesis cuenta como confirmada solo si se registró antes y se sostiene en la mitad guardada.
 
-**Auditoría (sáb 28).** Una instancia independiente auditó el código y estas afirmaciones. La maquinaria (partición, nulos, p-valores, BH) y las cifras se verificaron; `scripts/reproduce.py` relanza las corridas guardadas y compara; las 8 relanzadas hasta ahora son idénticas (el resto, en curso). La auditoría obligó a corregir H3, a rebajar H4 y a precisar el pre-registro de H2. Los cambios están marcados con «(corregido)» y explicados en §5.
+**Auditoría (sáb 28).** Una instancia independiente auditó el código y estas afirmaciones. La maquinaria (partición, nulos, p-valores, BH) y las cifras se verificaron; `scripts/reproduce.py` relanza las corridas guardadas y compara; las 9 relanzadas hasta ahora son idénticas; faltan 10, pendientes por memoria del equipo. La auditoría obligó a corregir H3, a rebajar H4 y a precisar el pre-registro de H2. Los cambios están marcados con «(corregido)» y explicados en §5.
 
 ## 1. Los cuatro hallazgos
 
