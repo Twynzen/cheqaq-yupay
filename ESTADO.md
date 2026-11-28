@@ -1,4 +1,6 @@
-# ESTADO — Hackatón QUIPU (equipo Colombia–Costa Rica)
+# ESTADO — Chiqaq Yupay: ¿suma o azar? (Hackatón QUIPU)
+
+Equipo: Daniel Castiblanco (Colombia, dirección y demo) y Jhon (Costa Rica, revisor). Resumen para cualquier público: `RESUMEN.md`.
 
 Actualizado: viernes 27 nov 2026, ~22:00 (hora de Colombia). Resumen vivo: qué se hará, qué se está ejecutando, qué pruebas hay y qué salió.
 
