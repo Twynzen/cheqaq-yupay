@@ -21,7 +21,7 @@ Un ejemplo: si escribe muchos números pequeños en una hoja, tarde o temprano a
 
 ## Cómo lo hicimos
 1. Tomamos los datos oficiales de la hackatón: unos 580 quipus de museos de todo el mundo.
-2. Buscamos sumas en cada quipu con **las mismas reglas que usan los expertos**.
+2. Buscamos sumas en cada quipu con **reglas como las que usan los expertos**.
 3. Después **barajamos los números de cada quipu**, como un mazo de cartas: los mismos números, en desorden. Repetimos la búsqueda miles de veces.
 4. Comparamos los dos resultados. Si los quipus reales tienen muchas más sumas que los barajados, las sumas son intencionales. Si tienen casi las mismas, buena parte es casualidad.
 
