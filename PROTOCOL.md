@@ -125,3 +125,44 @@ La partición sigue siendo por objeto completo, así que ninguna cuerda de un ob
 
 ### Cuaderno de decisiones
 `DECISIONES.md` registra cada decisión analítica con su fecha, su motivo y si se tomó antes o después de ver los datos.
+
+## v6 — Qué variables llevan información: posición, color y formato (sábado 28, ~00:50, antes de ejecutarlas)
+El motivo es el resultado de A2: el color marca los grupos muy por encima del azar. A partir de ahí se registran cinco pruebas sobre qué más lleva información. Todas usan S0, se evalúan primero en descubrimiento y después **una sola vez** en confirmación, junto con las v1 a v5. Los estadísticos se agrupan sobre fichas, con p = (k+1)/(B+1).
+
+### P1: la cuerda suma, ¿ocupa el borde de su grupo?
+- **Base:** grupos resueltos, completos y con m ≥ 3 cuerdas, que contienen una cuerda igual a la suma de las demás (las demás con al menos 2 valores no nulos).
+- **Estadístico:** el número de esos grupos en los que la cuerda suma es la **primera** o la **última**.
+- **Nulo:** exacto. Si el orden dentro del grupo fuera intercambiable, la cuerda suma caería en el borde con probabilidad 2/m. Se simula la suma de Bernoulli(2/m) con B = 9.999.
+- **Desglose:** primera y última se reportan por separado.
+
+### C1: gramática de color (orden de colores repetido entre grupos)
+- **Base:** pares de grupos **consecutivos** del mismo tamaño m ≥ 2, con todos los colores conocidos y al menos 2 colores distintos en el primero.
+- **Estadístico:** el número de pares con secuencia de color idéntica.
+- **Nulo:** permutación de los colores dentro de cada grupo, que conserva su composición. B = 999.
+
+### C2: ¿el color predice la magnitud?
+- **Estadístico:** η² agrupado = ΣSSB/ΣSST de log(1+valor) por color. Se usan las cuerdas con valor y color conocidos, en fichas con al menos 2 colores.
+- **Nulo (a):** desplazamiento circular de la secuencia de color sobre la ficha.
+- **Nulo (b):** permutación de los colores dentro de cada grupo resuelto. Es más estricto, porque mide si el color informa del valor **dentro** del grupo.
+- **Cálculo:** B = 999.
+
+### T1: formato de tabla (grupos paralelos)
+- **Base:** pares de grupos consecutivos del mismo tamaño m ≥ 3, completos y con valores no constantes.
+- **Estadístico:** la media de la correlación de Pearson entre log(1+A_j) y log(1+B_j).
+- **Nulo:** N2, que permuta dentro de cada grupo. B = 999.
+
+### R1: números redondos (firma decimal del tipo Huánuco)
+- **Base:** valores conocidos ≥ 20.
+- **Estadístico:** la fracción de múltiplos de 10.
+- **Referencia:** 10 %, que corresponde a un último dígito uniforme.
+- **Cálculo:** IC bootstrap por fichas. Además se reporta la distribución del último dígito.
+- **Uso:** es un descriptor sin nulo de permutación. Sirve para ordenar las candidatas del nivel 2, no como test principal.
+- **Cautela:** una decena sin nudo de unidades produce un 0 final, así que un registro incompleto podría inflar la fracción.
+
+### Candidatas del nivel 2
+El ranking combina tres criterios:
+1. Fichas con sumas significativas tras BH (F1 y F2a, tanto en descubrimiento como en confirmación).
+2. Fracción de números redondos.
+3. Correlación T1 de la ficha.
+
+Se reporta además su procedencia. El ranking es descriptivo.
