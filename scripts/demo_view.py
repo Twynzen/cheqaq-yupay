@@ -35,7 +35,7 @@ for qu in a.qu:
                  "c": [rgb(x) for x in f.color], "cc": f.color.tolist(),
                  "g": [gid.setdefault(x, len(gid)) if x else -1 for x in f.grupo]})
 
-HTML = r"""<!doctype html><html lang="es"><meta charset="utf-8"><title>Chiqaq Yupay — demo</title>
+HTML = r"""<!doctype html><html lang="es"><meta charset="utf-8"><title>Ch'eqaq Yupay — demo</title>
 <style>
 body{margin:0;background:#F6F0E4;color:#2A211C;font-family:'Segoe UI',Arial,sans-serif}
 header{padding:20px 32px 8px}h1{font-family:Georgia,serif;font-size:30px;margin:0}

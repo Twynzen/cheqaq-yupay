@@ -1,8 +1,8 @@
-# Chiqaq Yupay: ¿suma o azar?
+# Ch'eqaq Yupay: ¿suma o azar?
 
 **Equipo:** Daniel Castiblanco (Colombia) y John Fallas (Costa Rica). Hackatón QUIPU, noviembre de 2026.
 
-*Chiqaq yupay* quiere decir en quechua «contar de verdad». Grafía pendiente de confirmar con una persona quechuahablante.
+*Ch'eqaq yupay* quiere decir en quechua «cuenta de la verdad». La grafía se revisó en la mentoría del 28 de noviembre.
 
 ---
 

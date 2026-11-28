@@ -2,13 +2,14 @@
 
 El guion completo, slide por slide y con tiempos, está en las notas del orador del deck. Aquí va lo que hay que saber de memoria.
 
-## Versión de 3 minutos (slides 1, 2, 3, 4, 5, 8, 10)
-1. **Pregunta (20 s).** Tres de cada cuatro quipus tienen «sumas». Si se busca entre cientos de cuerdas, casi siempre sale alguna. ¿Cuántas son casualidad?
-2. **Método (30 s).** Barajamos los números de cada quipu 999 veces y repetimos la misma búsqueda. Una mitad para explorar, la otra se usó una sola vez.
-3. **Resultado 1 (25 s).** 33,5 % de quipus reales con sumas frente a 30,6 % de barajados. No hay diferencia.
-4. **Resultado 2 (40 s).** Las sumas reales están en Incahuasi: 56 frente a 7,5. En el resto, 488 frente a 485. El método no usa la procedencia.
-5. **Auditoría (30 s).** Una instancia independiente corrigió tres afirmaciones nuestras. Están documentadas.
-6. **Cierre (15 s).** Contar coincidencias no basta; hay que medirlas contra el azar.
+## Versión de 3 minutos (centrada en el modelo de Huánuco, tras la mentoría)
+1. **Pregunta (20 s).** El modelo de Huánuco es la referencia del reto. ¿Qué rasgos suyos aparecen en los quipus arqueológicos, y cómo sabemos que no es casualidad?
+2. **Método (30 s).** Leímos la firma del modelo: valores repetidos dentro del grupo, subtotales redondos y un patrón de color que cambia con el grupo. Barajamos las cuerdas de cada quipu 999 veces y medimos lo mismo.
+3. **Control (20 s).** El modelo supera su propio barajado en los tres rasgos: 9 frente a 3,2; 3 frente a 0,6; 18 frente a 9,8.
+4. **Resultado (40 s).** 176 de 425 fichas comparten esa estructura por encima del azar. Solo seis quipus tienen los tres rasgos; los cinco primeros son QU0492 (Incahuasi), QU0333 (Nazca), QU0461, QU0308 y QU0453.
+5. **Contraste (30 s).** Las sumas entre vecinas, que el modelo casi no tiene, no superan el azar (33,5 % frente a 30,6 %), salvo en Incahuasi: 56 frente a 7,5. Dos géneros contables: totales implícitos como en Huánuco y total anotado primero como en Incahuasi.
+6. **Rigor y límites (25 s).** Regla escrita antes de recorrer el corpus, auditoría propia, y un límite claro: el corpus es mucho menos decimal que el modelo (12,5 % frente a 96 %).
+7. **Cierre (15 s).** Un parecido es una estructura compatible, no una traducción; por eso lo medimos contra el azar.
 
 ## Versión de 5 minutos
 Las 10 slides. Se añaden la fórmula de Incahuasi (slide 6), el color (slide 7) y las candidatas con los límites (slide 9).
@@ -17,7 +18,7 @@ Las 10 slides. Se añaden la fórmula de Incahuasi (slide 6), el color (slide 7)
 - **Daniel:** pregunta, método, resultados 1 y 2, auditoría.
 - **John:** marco etnohistórico de Incahuasi (Urton y Chu 2015 y 2019), color (Radicati, Hyland, Clindaniel), límites.
 
-## Once preguntas difíciles
+## Trece preguntas difíciles
 1. **«Que Incahuasi es contable ya estaba publicado.»** Sí, y por eso sirve de control. Lo nuevo es el método: lo recupera sin usar la procedencia y muestra que fuera de ahí las sumas vecinas no superan el azar.
 2. **«¿Registraron la hipótesis de Incahuasi antes de mirar la confirmación?»** No lo podemos demostrar: hay 16 segundos entre la primera corrida y el commit. El desglose por sitio se calculó después. El efecto ya estaba en la primera mitad (p = 2 × 10⁻⁶) y se repitió en la segunda (p = 0,0003).
 3. **«¿Están diciendo que el Khipu Field Guide se equivoca?»** No. Decimos que su porcentaje no distingue por sí solo lo intencional de lo casual. Además, nuestros criterios son una aproximación a los suyos y solo tenemos cuerdas de nivel 1.
@@ -29,6 +30,9 @@ Las 10 slides. Se añaden la fórmula de Incahuasi (slide 6), el color (slide 7)
 9. **«¿Cuánto hizo la IA?»** El código, el protocolo, los análisis y la redacción. Nosotros dirigimos, decidimos y revisamos. Está en `AI_USAGE.md`. La IA trabajó con conteos agregados, no con filas del corpus.
 10. **«¿Qué harían con una semana más?»** Aplicar el mismo método a torsión, tipo de nudo y fibra; pedir las subsidiarias; y cotejar las candidatas con el Open Khipu Repository.
 11. **«¿Se hacían cálculos en los quipus?»** Nuestros datos no dicen dónde se calculaba. Dicen que las sumas registradas en cuerdas vecinas solo superan el azar en Incahuasi. Eso es compatible con la idea de que el quipu guardaba resultados y el cálculo se hacía aparte, por ejemplo en una yupana, pero no lo demuestra.
+
+12. **«¿Por qué sus cinco candidatos no son decimales como el modelo?»** Porque la regla registrada ordena por rasgos que dependen del orden de las cuerdas, y el corpus casi no tiene quipus tan redondos: la mediana es 12,5 % de múltiplos de 10. Los más decimales que superan el azar son QU0442 y QU0434, y los señalamos aparte.
+13. **«176 de 425 es mucho. ¿No es un azar demasiado fácil de superar?»** Sí, es una vara baja: dice que esos quipus tienen grupos coherentes y color ligado a los grupos, como el modelo. Lo exigente son los subtotales redondos (40 grupos en todo el corpus) y tener los tres rasgos a la vez (seis quipus).
 
 ## Lo que pide la organización para el pitch (reglas del sábado)
 3 minutos de exposición y 2 de preguntas. Piden tres cosas: cómo funciona el producto, qué técnicas se usaron y **cómo se ve el quipu en la solución**. Las variables sugeridas son valor, posición y color: son exactamente las nuestras.

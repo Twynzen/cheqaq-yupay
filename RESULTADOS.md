@@ -1,4 +1,4 @@
-# RESULTADOS — Chiqaq Yupay: ¿suma o azar?
+# RESULTADOS — Ch'eqaq Yupay: ¿suma o azar?
 
 Sábado 28 nov 2026, madrugada. La confirmación se ejecutó **una sola vez** con el protocolo congelado (`PROTOCOL.md` v1–v7). Aquí solo hay conteos agregados; los archivos por ficha están en `reports/private/`, fuera de git.
 
@@ -6,7 +6,48 @@ Las dos mitades son independientes: descubrimiento (256 fichas evaluables) y con
 
 **Auditoría (sáb 28).** Una instancia independiente auditó el código y estas afirmaciones. La maquinaria (partición, nulos, p-valores, BH) y las cifras se verificaron; `scripts/reproduce.py` relanza las corridas guardadas y compara; las 9 relanzadas hasta ahora son idénticas; faltan 10, pendientes por memoria del equipo. La auditoría obligó a corregir H3, a rebajar H4 y a precisar el pre-registro de H2. Los cambios están marcados con «(corregido)» y explicados en §5.
 
-## 1. Los cuatro hallazgos
+## 0. El modelo de Huánuco (PROTOCOL v9, tras la mentoría del sábado 28)
+
+El centro del reto es el modelo etnohistórico de Huánuco (QU10001, Alejo Rojas): una cuenta de planificación de 1549 con valores decimales, servicios en parejas de igual valor, subtotales redondos por grupo que no se anotan en una cuerda de total, y colores en series que cambian con el grupo. La regla de parecido se fijó en `PROTOCOL.md` v9 (commit `6ef2225`, 18:52) antes de recorrer el corpus con ella. Es posterior a los análisis de sumas y color, así que es post hoc respecto de v1–v8 y se corrió una sola vez sobre todas las fichas. Se reproduce con `scripts/huanuco.py`.
+
+**Azar.** Se barajan las cuerdas completas de cada ficha (valor y color juntos) con los grupos fijos, 999 veces.
+
+**Control: el modelo supera su propio barajado.**
+
+| Componente | Modelo real | Modelo barajado | p |
+|---|---|---|---|
+| REP: vecinas del mismo grupo con igual valor | 9 | 3,2 | 0,001 |
+| SUB: grupos con subtotal múltiplo de 100 | 3 | 0,6 | 0,01 |
+| COL: el color se mantiene dentro del grupo y cambia entre grupos | 18 | 9,8 | 0,001 |
+| DEC: valores múltiplos de 10 (descriptor) | 96 % | no cambia | — |
+
+**Nivel 1: qué quipus son compatibles.** De 587 fichas, 425 son evaluables (162 no tienen 10 valores conocidos o dos grupos resueltos). 176 superan su propio barajado tras BH (q < 0,05); por azar se esperarían unas 21 con p < 0,05 y hubo 207.
+
+| Componente (425 fichas) | Real | Azar | p |
+|---|---|---|---|
+| REP | 2.302 | 1.341 | 0,001 |
+| SUB | 40 | 19,7 | 0,001 |
+| COL | 19.142 | 12.358 | 0,001 |
+
+- **Lectura.** La estructura del modelo (grupos con valores repetidos y un patrón de color ligado a los grupos) está extendida en el corpus y no es casualidad. Es el contraste con las sumas: lo que el modelo sí tiene se replica; las sumas entre vecinas, que el modelo casi no tiene (una sola con nuestra regla, entre grupos distintos), no superan el azar fuera de Incahuasi.
+- **Lo que es raro.** Los subtotales redondos son pocos: 40 grupos en todo el corpus. Y el corpus no es decimal como el modelo: la mediana de DEC es 12,5 % frente al 96 % del modelo.
+- **Cautela.** REP y COL superan el barajado en cuanto los grupos de un quipu son distintos entre sí. Que 176 fichas pasen dice que comparten la estructura de grupos del modelo, no que sean cuentas de servicios como la de Huánuco.
+
+**Nivel 2: cinco candidatos según la regla registrada** (tres componentes con p < 0,05; después DEC).
+
+| Quipu | Procedencia | REP real / azar | SUB real / azar | COL real / azar | DEC |
+|---|---|---|---|---|---|
+| **QU0492** | Incahuasi | 10 / 2,1 | 2 / 0,1 | 125 / 117,0 | 34 % |
+| **QU0333** | Nazca | 50 / 8,6 | 1 / 0,0 | 237 / 73,4 | 27 % |
+| **QU0461** | sin procedencia | 3 / 0,6 | 1 / 0,0 | 47 / 41,9 | 23 % |
+| **QU0308** | sin procedencia | 3 / 0,6 | 1 / 0,0 | 61 / 36,2 | 17 % |
+| **QU0453** | Ica/Pisco | 8 / 0,5 | 1 / 0,0 | 848 / 126,8 | 8 % |
+
+- Solo seis quipus tienen los tres componentes por encima del azar; el sexto es QU0076 (sin procedencia, DEC 6 %).
+- **Los más decimales.** Ninguno de los cinco se acerca al 96 % del modelo. Entre los que superan el azar, los de DEC más alto son QU0442 (Ica, 100 %, REP 44 / 22,2 y COL 12 / 3,8) y QU0434 (Ica/Pisco, 99 %, REP 38 / 25,2, SUB 2 / 0,6 y COL 88 / 23,3). No tienen los tres componentes, así que la regla no los pone entre los cinco. Los señalamos aparte, como lectura posterior a ver la lista.
+- **Uso.** Son candidatos para que un arqueólogo los coteje con el modelo. Un parecido es una estructura compatible, no una traducción del quipu. No buscamos los totales 2.000 y 1.880 ni forzamos la simetría: el modelo mismo es asimétrico (700 frente a 580).
+
+## 1. Los cuatro hallazgos sobre sumas y color (v1–v8)
 
 ### H1. Fuera de un sitio, las sumas de los quipus no se distinguen del azar
 | Búsqueda (confirmación) | Quipus con suma, reales | Quipus con suma, barajados | Sumas reales / esperadas | Exceso (IC 95 %) |
@@ -85,7 +126,7 @@ Lo que sí distingue a Incahuasi es que ese primer valor **es la suma de los dem
 - **F3 (quipus del mismo sitio ligados por sumas).** Es nulo: 0,266 frente a 0,271 coincidencias por par, p = 0,59. Con este estadístico, ni siquiera Incahuasi muestra enlaces entre quipus (razón 1,23, p = 0,12).
 - **S1 (cuerda sin nudos = 0).** F1 en confirmación da 850 / 735,1, IC de +33 a +212. Esta sensibilidad sí muestra exceso fuera de Incahuasi (+66). En descubrimiento no fue significativa (+33, IC de −34 a +100). Depende de leer los vacíos como ceros, y por eso no es el análisis principal.
 
-## 3. Nivel 2: cinco quipus candidatos
+## 3. Cinco quipus con sumas reales (ranking anterior a la mentoría; el del modelo está en §0)
 | Quipu | Procedencia | Evidencia (sumas reales / esperadas por azar) |
 |---|---|---|
 | **QU0491** | Incahuasi | 17 / 0,16 (F1, confirmación), p = 0,0001 |

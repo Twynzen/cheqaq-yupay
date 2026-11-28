@@ -1,4 +1,4 @@
-# ESTADO — Chiqaq Yupay: ¿suma o azar? (Hackatón QUIPU)
+# ESTADO — Ch'eqaq Yupay: ¿suma o azar? (Hackatón QUIPU)
 
 Equipo: Daniel Castiblanco (Colombia, dirección y demo) y John Fallas (Costa Rica, revisor). Resumen para cualquier público: `RESUMEN.md`.
 
