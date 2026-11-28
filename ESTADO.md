@@ -2,14 +2,14 @@
 
 Equipo: Daniel Castiblanco (Colombia, dirección y demo) y John Fallas (Costa Rica, revisor). Resumen para cualquier público: `RESUMEN.md`.
 
-Actualizado: viernes 27 nov 2026, ~22:00 (hora de Colombia). Resumen vivo: qué se hará, qué se está ejecutando, qué pruebas hay y qué salió.
+Actualizado: sábado 28 nov 2026, madrugada (hora de Colombia). **La confirmación ya se ejecutó, una sola vez.** Los resultados completos están en `RESULTADOS.md`.
 
-## 0. Para el checkpoint 1 (22:00), en 5 líneas
-1. **Pregunta (nivel 3):** las «relaciones de suma» de los khipus que se citan en la literatura (70,9 % según KFG y 74 % según Medrano y Khosla), ¿superan lo que produce la **misma búsqueda** en khipus barajados?
-2. **Novedad:** la revisión de literatura no encontró ninguna calibración nula publicada de la búsqueda de sumas. Ni KFG, ni K-CAT, ni Medrano y Khosla comparan contra un nulo.
-3. **Piloto (solo descubrimiento, 256 fichas):** con una aproximación a la definición del KFG (sus umbrales no tienen fuente confirmada, ver `ENCUADRE.md` §6), el 37,1 % de los khipus tiene sumas frente al **33,8 % de los khipus barajados**. La razón es 1,08 y no es significativa. Con sumas adyacentes (F1), la razón es 1,02.
-4. **El método funciona.** En el control negativo el falso positivo es del 2–3 %. En el control positivo detecta las sumas plantadas: 19 % con 1 por khipu, 50 % con 2 y 71 % con 4.
-5. **Pregunta para el mentor:** ¿es correcto que el reto excluya subsidiarias y cuerdas superiores (top cords)? Eso podría explicar por qué vemos el 37 % y no el 71 %. Y la clave: ¿hay khipus con relaciones de suma *conocidas* (por ejemplo, Puruchuco UR) que podamos usar como control positivo real?
+## 0. Resumen en 5 líneas (para checkpoints)
+1. **Pregunta (nivel 3):** las «relaciones de suma» de los khipus (71–74 % en la literatura), ¿superan lo que produce la **misma búsqueda** en khipus barajados?
+2. **Respuesta confirmada:** no. Con la aproximación KFG, el 33,5 % de los khipus tiene sumas frente al 30,6 % de los barajados. Fuera de un sitio, las sumas adyacentes son 488 reales frente a 484,8 esperadas por azar.
+3. **Hallazgo:** las sumas reales se concentran en **Incahuasi**, los almacenes incas de Cañete. Allí hay 56 sumas frente a 7,5 esperadas, y la hipótesis se registró antes de leer la confirmación (Fisher p = 2,9 × 10⁻⁴). En **41 de 41 grupos el total va en la primera cuerda**. El método no usa la procedencia y recupera a ciegas la fórmula contable de Urton y Chu (2019).
+4. **Estructura general:** el color y la posición forman una **tabla**, y esto se replica en las dos mitades. Los grupos vecinos repiten el orden de colores un 43 % de las veces frente al 6,5 % del azar. El color marca los límites de grupo y predice la magnitud.
+5. **Límites:** el reto solo trae cuerdas de nivel 1, y la potencia con 1 suma por khipu es del 19 %. F2a es inconsistente entre las dos mitades.
 
 ## 1. La apuesta
 Medimos **cuántas sumas sobreviven** cuando se repite exactamente la misma búsqueda sobre khipus nulos. Los nulos tienen los mismos valores y los mismos vacíos en otro orden; también hay un nulo que mantiene los valores dentro de cada grupo. Si casi todo es azar, eso mismo es el hallazgo: **la prevalencia citada de las sumas no distingue regularidad de coincidencia**. Las pocas fichas que sí superan el nulo después de la corrección son los candidatos reales del nivel 2.
@@ -25,10 +25,12 @@ Medimos **cuántas sumas sobreviven** cuando se repite exactamente la misma bús
 | Motores F1, F2a, F2b y KFG, con nulos N1 y N2 | ✅ |
 | Pilotos en descubrimiento (B = 9.999 para F1 y F2; B = 999 para KFG) | ✅ |
 | Controles positivo y negativo (`scripts/controls.py`) | ✅ |
-| **Siguiente:** hipótesis de color A1 (¿las sumas reales caen en límites de color más que las sumas por azar?) y ranking de las 5 fichas candidatas | ⏳ Esta noche |
-| **Después:** confirmación, una sola vez, con el protocolo congelado | Sábado por la mañana |
+| Protocolo v5 (color, sitio), v6 (posición, gramática de color, tabla) y v7 (Incahuasi) | ✅ |
+| **Confirmación, una sola vez, con el protocolo congelado** | ✅ `RESULTADOS.md` |
+| Ranking de 5 candidatas | ✅ `RESULTADOS.md` §3 |
+| **Siguiente:** auditoría adversarial, reproducción desde cero, README, AI_USAGE, slides y demo | ⏳ |
 
-## 3. Pruebas automáticas: 12/12 pasan (`python -I -m pytest -q tests`)
+## 3. Pruebas automáticas: 24/24 pasan (las 12 de abajo, más 5 de color y F3 y 7 de v6) (`python -I -m pytest -q tests`)
 1. Sumas simples hacia atrás y hacia adelante.
 2. Una ventana con un ausente nunca cuenta; no se imputan ceros.
 3. El motor rápido da lo mismo que la referencia ingenua en 300 casos aleatorios (tolerancia 0 y 1, con ceros).
@@ -50,7 +52,7 @@ Medimos **cuántas sumas sobreviven** cuando se repite exactamente la misma bús
   - El 100 % de los 2.619 grupos es contiguo.
   - Por tanto, la falta de exceso **no** se debe a un orden roto.
 
-## 5. Resultados piloto (descubrimiento; **no confirmados**)
+## 5. Resultados piloto de descubrimiento (los confirmados están en `RESULTADOS.md`)
 | Familia | Datos | Fichas | Con suma (real) | Con suma (nulo) | Cuerdas suma real / nulo | Exceso (IC 95 %) | BH q < 0,05 |
 |---|---|---|---|---|---|---|---|
 | F1 adyacente (2–12) | S0 | 256 | 53,9 % | 50,2 % | 473 / 466 | +7 (−49 a +64) | 7 fichas |

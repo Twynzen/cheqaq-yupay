@@ -30,24 +30,33 @@ Para no engañarnos:
 - Antes de mirar los datos, dejamos por escrito y con fecha cómo íbamos a medir.
 - Probamos el método escondiendo sumas a propósito en datos falsos, y las encontró. O sea, el método funciona.
 
-## Qué encontramos (resultado preliminar, falta la comprobación final)
+## Qué encontramos (ya comprobado con la mitad guardada)
+
+**1. Casi todas las sumas son casualidad.**
+
 | | Quipus reales | Quipus barajados al azar |
 |---|---|---|
-| Quipus con al menos una suma | **37 de cada 100** | **34 de cada 100** |
+| Quipus con al menos una suma | **34 de cada 100** | **31 de cada 100** |
 
-**La diferencia es mínima.** La mayoría de las sumas que se encuentran en los quipus aparecería igual en números al azar. La cifra de «3 de cada 4 quipus» **no basta para demostrar** que esas sumas fueron hechas a propósito.
+La diferencia es mínima. La cifra de «3 de cada 4 quipus» no demuestra que esas sumas se hicieran a propósito.
 
-**Pero hay excepciones:** unos pocos quipus sí tienen muchas más sumas de las que daría el azar. **Esos son los candidatos más interesantes** para entender la contabilidad inca de verdad.
+**2. Pero en un lugar las sumas sí son reales: Incahuasi.**
+Incahuasi era un gran centro de almacenes incas en Cañete, Perú. Nuestro método no sabía de dónde venía cada quipu, y aun así señaló justo a los de ese sitio. Allí encontramos 56 sumas donde el azar daría unas 7. Los arqueólogos ya sabían que esos quipus eran cuentas de almacén, así que el método encontró por su cuenta lo que debía encontrar.
+
+**3. En Incahuasi el total siempre va primero.**
+En 41 de 41 casos de la mitad guardada, la cuerda con el total es la primera del grupo y después vienen las partes. Es como una factura que empieza por el total. En los demás quipus no existe esa regla.
+
+**4. Los quipus son tablas de colores.**
+En todo el corpus, los grupos de cuerdas repiten el mismo orden de colores, como las columnas de una hoja de cálculo. Pasa 43 de cada 100 veces, cuando el azar daría 6. El color también avisa de qué tamaño es el número. O sea, **el color sí lleva información**, aunque las sumas casi nunca la lleven.
 
 ## ¿Por qué importa?
-- **Para la ciencia:** cambia la forma de estudiar los quipus. En lugar de contar coincidencias, hay que separar lo real de lo casual. Así se evita repetir errores del pasado; en 1925, por ejemplo, se creyó que los quipus eran calendarios astronómicos y luego resultó falso.
-- **Para la historia andina:** señala qué quipus merecen ser estudiados a fondo, junto con historiadores, comunidades y hablantes de quechua y aimara.
+- **Para la ciencia:** cambia la forma de estudiar los quipus. En lugar de contar coincidencias, hay que separar lo real de lo casual. Con ese filtro, la contabilidad con sumas aparece en un archivo concreto y no en todas partes.
+- **Para la historia andina:** señala qué quipus merecen estudio a fondo (damos una lista de 5) y muestra que cada lugar podía tener sus propias reglas.
 - **Para cualquiera:** es un ejemplo de cómo comprobar si un patrón es real o si solo lo estamos imaginando.
 
 ## Lo que todavía falta
-- Correr la **comprobación final** con la mitad guardada de los datos (sábado por la mañana).
-- Ver si las sumas reales **coinciden con cambios de color** de las cuerdas. Eso indicaría que color y números funcionaban juntos.
-- Elegir y presentar los **5 quipus candidatos** con su evidencia.
+- Que otra persona repita todo desde cero y obtenga los mismos números.
+- Preparar la presentación y la demo.
 
 ## Límites honestos
 - Los datos del reto no incluyen las cuerdas secundarias ni las cuerdas superiores, donde podrían estar otras sumas.
