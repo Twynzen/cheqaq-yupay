@@ -78,3 +78,50 @@ Es la definición operativa publicada para las sumas colgante-colgante, verifica
 La familia KFG se ejecuta siempre con S1 (vacío = 0), que es la convención del KFG; no se presenta como análisis bajo nuestra política S0. Su nulo N1 permuta los valores no nulos conocidos dentro de la secuencia comprimida.
 
 El objetivo es comparar la cifra publicada (70,9 % de khipus con alguna relación según KFG; 74 % según Medrano y Khosla) con la cifra que produce la misma búsqueda en khipus nulos. Se evalúa en confirmación una sola vez, como test principal número 4 (Bonferroni ×4).
+
+## v5 — Color, experimentos naturales y robustez por sitio (sábado 28 nov, ~00:10, antes de ejecutar A1, A2 y F3 y antes de la confirmación)
+El motivo son las observaciones metodológicas del revisor (Jhon Fallas):
+- comparar distribuciones condicionales;
+- comprobar si un color delimita grupos más de lo que daría el azar;
+- respetar las dependencias jerárquicas en las permutaciones;
+- usar experimentos naturales, como khipus hallados juntos;
+- validar por sitio sin fugas de información;
+- llevar un cuaderno de decisiones.
+
+**Nota de fuente sobre v4.** Una segunda verificación (28 nov) **no encontró** los umbrales «suma ≥ 11, al menos 3 sumandos, ventana ≤ 250» en la página del KFG ni en Contreras 2610.38580, y K-CAT usa otros. Desde ahora la familia KFG se llama **«aproximación KFG»**. Su definición operativa no cambia; solo cambia cómo se presenta.
+
+### A1 (definida en v1; aquí se fija la operación)
+- **Base:** relaciones F1 bajo S0, con lmax = 12, evaluadas en descubrimiento y después una sola vez en confirmación. Cada relación es un evento (i, lado, L).
+- **Cuándo se evalúa una relación:** solo si conocemos el color de la cuerda suma y de todas las cuerdas del bloque.
+- **Cuándo está «acoplada al color»:** (a) si todas las cuerdas del bloque tienen el mismo color, o (b) si el color de la cuerda suma no aparece en ninguna cuerda del bloque.
+- **Estadístico:** la fracción agrupada C/R, donde C son las relaciones acopladas y R las evaluables.
+- **Nulo:** N1 sobre los valores, con los colores fijos. El acoplamiento depende solo de las posiciones, así que la comparación mide si **las sumas reales caen donde el color «marca»** más que las sumas que aparecen por azar.
+- **Cálculo:** B = 999, con p = (k+1)/(B+1) y k = número de réplicas con fracción ≥ la observada.
+
+### A2: ¿el cambio de color marca el límite de grupo?
+- **Base:** pares adyacentes (i, i+1) en los que conocemos los colores de las dos cuerdas y los dos grupos están resueltos. Se usan fichas con al menos 2 grupos.
+- **Estadístico:** D = P(cambio de color | límite de grupo) − P(cambio de color | dentro de un grupo), agrupado sobre las fichas.
+- **Nulo:** en cada ficha se aplica un desplazamiento circular aleatorio de la secuencia de etiquetas de grupo. Así se conservan el tamaño de los grupos y la autocorrelación del color, y se rompe solo la alineación entre los dos.
+- **Cálculo:** B = 999.
+- **Para qué sirve:** se espera un resultado positivo, porque la literatura describe el color como marcador de grupo. Por eso A2 funciona sobre todo como **control positivo de la maquinaria de color**. Se evalúa en descubrimiento y en confirmación.
+
+### F3: relaciones entre khipus del mismo sitio (experimento natural; el precedente es Urton y Brezine 2005, Puruchuco)
+- **Objetos:** fichas con al menos 5 valores conocidos, en sitios (campo `procedencia`, cadena exacta) con al menos 5 fichas. Cada ficha cuenta como un objeto.
+- **Estadístico por par:** para cada par ordenado (X, Y) de fichas distintas, M(X, Y) es el número de cuerdas de X (con valor conocido ≥ 11) cuyo valor coincide con el total de un grupo resuelto y completo de Y. Ese grupo debe tener al menos 2 cuerdas, al menos 2 valores no nulos y un total ≥ 11.
+- **Nulo:** N1 sobre Y. Conserva la distribución de magnitudes de Y y rompe sus totales de grupo.
+- **Test principal:** S_same, la media de M sobre los pares del mismo sitio, comparada con su réplica. B = 999 y p = (k+1)/(B+1).
+- **Control negativo:** S_cross, sobre pares de sitios distintos. Para cada Y se toman 20 fichas X al azar de otros sitios, con la semilla 20261128. Debe salir no significativo.
+- **Cómo se lee:** si S_same supera al nulo y S_cross no, hay evidencia de **archivo**, es decir, khipus del mismo sitio aritméticamente ligados. Si los dos superan al nulo, se trata como confusión estructural y se reporta así.
+- **Desglose:** se reporta por sitio, y Puruchuco es el positivo esperado.
+- **Partición:** F3 no usa la partición de descubrimiento y confirmación, porque su unidad es el par. Se ejecuta **una sola vez** con esta definición congelada y se presenta como test secundario. No contamina la confirmación de F1, F2 ni KFG, porque es otro estadístico.
+
+### Robustez por sitio
+Para cada familia principal en confirmación se reporta lo siguiente:
+- el exceso agregado **dejando fuera un sitio cada vez** (*leave-one-site-out*), dando el rango;
+- el exceso por sitio, con IC bootstrap;
+- las fichas sin procedencia, que forman un estrato propio.
+
+La partición sigue siendo por objeto completo, así que ninguna cuerda de un objeto queda en las dos mitades.
+
+### Cuaderno de decisiones
+`DECISIONES.md` registra cada decisión analítica con su fecha, su motivo y si se tomó antes o después de ver los datos.
