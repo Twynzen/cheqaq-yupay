@@ -80,7 +80,7 @@ La familia KFG se ejecuta siempre con S1 (vacío = 0), que es la convención del
 El objetivo es comparar la cifra publicada (70,9 % de khipus con alguna relación según KFG; 74 % según Medrano y Khosla) con la cifra que produce la misma búsqueda en khipus nulos. Se evalúa en confirmación una sola vez, como test principal número 4 (Bonferroni ×4).
 
 ## v5 — Color, experimentos naturales y robustez por sitio (sábado 28 nov, ~00:10, antes de ejecutar A1, A2 y F3 y antes de la confirmación)
-El motivo son las observaciones metodológicas del revisor (Jhon Fallas):
+El motivo son las observaciones metodológicas del revisor (John Fallas):
 - comparar distribuciones condicionales;
 - comprobar si un color delimita grupos más de lo que daría el azar;
 - respetar las dependencias jerárquicas en las permutaciones;

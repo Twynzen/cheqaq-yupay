@@ -1,6 +1,6 @@
 # ESTADO — Chiqaq Yupay: ¿suma o azar? (Hackatón QUIPU)
 
-Equipo: Daniel Castiblanco (Colombia, dirección y demo) y Jhon Fallas (Costa Rica, revisor). Resumen para cualquier público: `RESUMEN.md`.
+Equipo: Daniel Castiblanco (Colombia, dirección y demo) y John Fallas (Costa Rica, revisor). Resumen para cualquier público: `RESUMEN.md`.
 
 Actualizado: viernes 27 nov 2026, ~22:00 (hora de Colombia). Resumen vivo: qué se hará, qué se está ejecutando, qué pruebas hay y qué salió.
 
@@ -86,7 +86,7 @@ Nota técnica: el nulo N2 no puede cambiar F2a por construcción (exceso exactam
   - ⚠️ Los umbrales «suma ≥ 11, al menos 3 sumandos, ventana ≤ 250» **no están confirmados en la fuente**, así que nuestra KFG es una aproximación.
   - Su base para el «blanco como borde» (26 %) es marginal, no un nulo.
 - **K-CAT** (MIT, sobre los Excel del KFG): 72,6 %. Su propio informe dice que el detector «tests arithmetic identity only», es decir, cuenta igual una coincidencia tipo 1+2=3.
-- **Medrano y Khosla, *LAQ* 36(2): 497–516** (en línea en 2024, impreso en 2025; DOI 10.1017/laq.2024.5): «at least 74% of khipus». Ni el resumen ni la página visible mencionan un nulo. El texto completo está tras un muro de pago: Jhon lo puede conseguir por la universidad.
+- **Medrano y Khosla, *LAQ* 36(2): 497–516** (en línea en 2024, impreso en 2025; DOI 10.1017/laq.2024.5): «at least 74% of khipus». Ni el resumen ni la página visible mencionan un nulo. El texto completo está tras un muro de pago: John lo puede conseguir por la universidad.
 - **Contreras, arXiv:2607.00185 (v2) y 2610.38580:** ✅ ambos existen. Usa un nulo por permutación de rasgos, pero sus p-valores son gaussianos. **No calibra la búsqueda de sumas.**
 - **Corrección histórica:** la reconstrucción de Huánuco viene de la visita de 1549 a los Chupaychu («Mori y Malpartida [1549] 1967»; los nombres de pila no están confirmados). La interpretación decimal clásica es de Catherine Julien (1988, *Ethnohistory* 35(3): 257–279, DOI 10.2307/481802). La visita de Íñigo Ortiz de Zúñiga es de 1562, que es otra fuente distinta.
 

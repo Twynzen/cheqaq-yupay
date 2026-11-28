@@ -1,6 +1,6 @@
 # Encuadre etnohistórico — Chiqaq Yupay: ¿suma o azar?
 
-Borrador v2, 27 nov 2026. Lo revisa Jhon Fallas. Las citas sin marca están verificadas en Crossref o en la página del editor. Las que llevan `[verificar]` todavía no se citan.
+Borrador v2, 27 nov 2026. Lo revisa John Fallas. Las citas sin marca están verificadas en Crossref o en la página del editor. Las que llevan `[verificar]` todavía no se citan.
 
 ## 1. Los quipus forman una familia de tecnologías, no un solo «sistema»
 - **No preguntamos si los quipus son escritura o contabilidad.** Los tratamos como una familia histórica de tecnologías de registro con varios **géneros**: censos y tributos, inventarios de almacén, calendarios posibles y, en época colonial, cartas y declaraciones.
