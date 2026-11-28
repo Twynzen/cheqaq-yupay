@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --ink:#2A211C; --soft:#5E5148; --paper:#F6F0E4; --paper2:#EBE2D0; --clay:#A8401F; --red:#D2281A; --ochre:#E0AC4A; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1920px; height:1080px; overflow:hidden; background:var(--paper); }
+#root { width:1920px; height:1080px; position:relative; font-family:'Segoe UI', Arial, sans-serif; color:var(--ink); }
+.scene { position:absolute; left:0; top:0; width:1920px; height:1080px; padding:90px 100px; background:var(--paper); }
+.scene.dark { background:var(--ink); color:var(--paper); }
+.scene.accent { background:var(--ochre); }
+.eyebrow { font-size:26px; font-weight:600; letter-spacing:4px; color:var(--clay); }
+.dark .eyebrow { color:var(--ochre); }
+.serif { font-family:Georgia, 'Times New Roman', serif; font-weight:600; }
+h1 { font-family:Georgia, serif; font-size:132px; line-height:1.05; font-weight:600; margin-top:60px; }
+h2 { font-family:Georgia, serif; font-size:68px; line-height:1.12; font-weight:600; margin-top:18px; }
+.lead { font-size:46px; line-height:1.3; margin-top:44px; max-width:1500px; }
+.dark .lead { color:#D9CDB8; }
+.foot { position:absolute; left:100px; bottom:70px; font-size:28px; color:var(--soft); }
+.dark .foot { color:#D9CDB8; }
+.kwrap { position:absolute; left:100px; top:250px; width:1720px; height:500px; background:var(--paper2); border-radius:14px; }
+.cap { position:absolute; left:100px; top:150px; width:1720px; font-size:44px; line-height:1.25; font-family:Georgia, serif; font-weight:600; }
+.stats { position:absolute; left:100px; top:790px; width:1720px; display:flex; gap:70px; align-items:flex-end; }
+.num { font-family:Georgia, serif; font-size:118px; line-height:1; font-weight:600; }
+.num.r { color:var(--clay); }
+.lab { font-size:28px; color:var(--soft); margin-top:8px; max-width:330px; line-height:1.25; }
+.tag { position:absolute; left:100px; top:90px; font-size:26px; font-weight:600; letter-spacing:4px; color:var(--clay); }
+.brow { display:flex; align-items:center; gap:28px; margin-top:22px; }
+.brow .bl { width:520px; font-size:34px; }
+.brow .bf { height:58px; border-radius:8px; background:var(--ochre); transform-origin:left center; }
+.brow .bf.n { background:#7A6C60; }
+.brow .bv { font-size:44px; font-weight:600; }
+.sep { height:34px; }
+.items { margin-top:60px; display:flex; flex-direction:column; gap:38px; }
+.item { display:flex; gap:36px; align-items:baseline; }
+.item .k { font-family:Georgia, serif; font-size:84px; font-weight:600; color:var(--clay); width:300px; }
+.item .t { font-size:42px; line-height:1.25; max-width:1300px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="80" data-width="1920" data-height="1080">
+
+  <div id="s1" class="clip scene dark" data-start="0" data-duration="6" data-track-index="0">
+    <div class="eyebrow">HACKATÓN QUIPU 2026 · DEMO</div>
+    <h1>Chiqaq Yupay:<br>¿suma o azar?</h1>
+    <div class="lead">Tres de cada cuatro quipus tienen cuerdas que suman a otras. ¿Cuántas de esas sumas son casualidad?</div>
+    <div class="foot">Daniel Castiblanco · John Fallas</div>
+  </div>
+
+  <div id="s2" class="clip scene" data-start="6" data-duration="29" data-track-index="0">
+    <div class="tag" id="tagA"></div>
+    <div class="cap" id="capA"></div>
+    <div class="kwrap"><svg id="svgA" width="1720" height="500"></svg></div>
+    <div class="stats">
+      <div><div class="num r" id="realA">0</div><div class="lab">sumas en el quipu real</div></div>
+      <div id="boxNowA"><div class="num" id="nowA">–</div><div class="lab">sumas en este barajado</div></div>
+      <div id="boxMeanA"><div class="num" id="meanA">–</div><div class="lab">promedio por azar, <span id="nbA">0</span> barajados</div></div>
+      <div id="boxHistA"><canvas id="histA" width="560" height="150"></canvas><div class="lab" style="max-width:560px">sumas por barajado (gris) · quipu real (rojo)</div></div>
+    </div>
+  </div>
+
+  <div id="s3" class="clip scene" data-start="35" data-duration="18" data-track-index="0">
+    <div class="tag" id="tagB"></div>
+    <div class="cap" id="capB"></div>
+    <div class="kwrap"><svg id="svgB" width="1720" height="500"></svg></div>
+    <div class="stats">
+      <div><div class="num r" id="realB">0</div><div class="lab">sumas en el quipu real</div></div>
+      <div id="boxNowB"><div class="num" id="nowB">–</div><div class="lab">sumas en este barajado</div></div>
+      <div id="boxMeanB"><div class="num" id="meanB">–</div><div class="lab">promedio por azar, <span id="nbB">0</span> barajados</div></div>
+      <div id="boxHistB"><canvas id="histB" width="560" height="150"></canvas><div class="lab" style="max-width:560px">sumas por barajado (gris) · quipu real (rojo)</div></div>
+    </div>
+  </div>
+
+  <div id="s4" class="clip scene dark" data-start="53" data-duration="12" data-track-index="0">
+    <div class="eyebrow">519 QUIPUS · MITAD GUARDADA PARA COMPROBAR</div>
+    <h2>Las sumas reales están en un archivo: los almacenes incas de Incahuasi</h2>
+    <div class="sep"></div>
+    <div class="brow"><div class="bl">Incahuasi, sumas reales</div><div class="bf g1" style="width:900px"></div><div class="bv g1v">56</div></div>
+    <div class="brow"><div class="bl">Incahuasi, por azar</div><div class="bf n g1" style="width:120px"></div><div class="bv g1v">7,5</div></div>
+    <div class="sep"></div>
+    <div class="brow"><div class="bl">Resto del corpus, reales</div><div class="bf g2" style="width:900px"></div><div class="bv g2v">488</div></div>
+    <div class="brow"><div class="bl">Resto del corpus, por azar</div><div class="bf n g2" style="width:894px"></div><div class="bv g2v">485</div></div>
+    <div class="foot" id="blind">El método nunca usa la procedencia: los señaló a ciegas. Cada par de barras tiene su propia escala.</div>
+  </div>
+
+  <div id="s5" class="clip scene" data-start="65" data-duration="9" data-track-index="0">
+    <div class="eyebrow">CÓMO SABEMOS QUE NO NOS ENGAÑAMOS</div>
+    <div class="items">
+      <div class="item" id="i1"><div class="k">999</div><div class="t">barajados por quipu, con la misma búsqueda completa sobre cada uno.</div></div>
+      <div class="item" id="i2"><div class="k">2 mitades</div><div class="t">una para explorar; la otra se usó una sola vez, para comprobar.</div></div>
+      <div class="item" id="i3"><div class="k">Auditoría</div><div class="t">independiente: corrigió tres afirmaciones nuestras, y está documentado.</div></div>
+    </div>
+    <div class="foot">Código, protocolo con commits, 24 pruebas y declaración de uso de IA en el repositorio.</div>
+  </div>
+
+  <div id="s6" class="clip scene accent" data-start="74" data-duration="6" data-track-index="0">
+    <div class="eyebrow" style="color:#2A211C">CHIQAQ YUPAY</div>
+    <h1 style="font-size:120px">Contar coincidencias no basta.</h1>
+    <div class="lead" style="color:#2A211C">Valor, posición y color, medidos contra el azar.</div>
+    <div class="foot" style="color:#2A211C">Daniel Castiblanco · John Fallas · Hackatón QUIPU 2026</div>
+  </div>
+</div>
+
+<script>
+const D = __DATA__;
+const fmt = x => x.toFixed(1).replace('.', ',');
+const clamp = x => Math.max(0, Math.min(1, x));
+function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hits(v){ const n = v.length, h = new Array(n).fill(false);
+  for (let i = 0; i < n; i++) { if (v[i] == null) continue;
+    for (const dir of [-1, 1]) { let s = 0, nz = 0;
+      for (let L = 1; L <= 12; L++) { const j = i + dir * L; if (j < 0 || j >= n || v[j] == null) break; s += v[j]; if (v[j] > 0) nz++;
+        if (L >= 2 && nz >= 2 && s === v[i]) { h[i] = true; break; } } } }
+  return h; }
+
+function khipu(K, sfx, seed, T){
+  const $ = id => document.getElementById(id + sfx);
+  const n = K.v.length, R = rng(seed), NS = 'http://www.w3.org/2000/svg';
+  const idx = []; K.v.forEach((x, i) => { if (x != null) idx.push(i); });
+  const states = [K.v.slice()];
+  for (let k = 1; k <= 999; k++) { const vals = idx.map(i => K.v[i]);
+    for (let i = vals.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const t = vals[i]; vals[i] = vals[j]; vals[j] = t; }
+    const o = K.v.slice(); idx.forEach((p, q) => o[p] = vals[q]); states.push(o); }
+  const H = states.map(hits), C = H.map(h => h.filter(Boolean).length);
+  const cum = [0]; for (let k = 1; k <= 999; k++) cum.push(cum[k - 1] + C[k]);
+  const ge = [0]; for (let k = 1; k <= 999; k++) ge.push(ge[k - 1] + (C[k] >= C[0] ? 1 : 0));
+  let gaps = 0; for (let i = 1; i < n; i++) if (K.g[i] !== K.g[i - 1]) gaps++;
+  const gap = 16, step = Math.min(22, (1640 - gaps * gap) / n), xs = []; let x = 40;
+  for (let i = 0; i < n; i++) { if (i && K.g[i] !== K.g[i - 1]) x += gap; xs.push(x); x += step; }
+  const mx = Math.max(...K.v.filter(z => z != null), 1), svg = $('svg');
+  const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
+  mk('line', { x1: 20, y1: 44, x2: x + 10, y2: 44, stroke: '#2A211C', 'stroke-width': 8, 'stroke-linecap': 'round' });
+  const sw = Math.max(4, Math.min(9, step * 0.5));
+  const els = xs.map((px, i) => ({
+    glow: mk('line', { x1: px, y1: 44, x2: px, y2: 44, stroke: '#D2281A', 'stroke-width': sw + 9, 'stroke-linecap': 'round', opacity: 0 }),
+    edge: mk('line', { x1: px, y1: 44, x2: px, y2: 44, stroke: '#2A211C', 'stroke-width': sw + 2.5, 'stroke-linecap': 'round' }),
+    cord: mk('line', { x1: px, y1: 44, x2: px, y2: 44, stroke: K.c[i] || '#9a8f80', 'stroke-width': sw, 'stroke-linecap': 'round' }),
+    txt: mk('text', { 'font-size': 15, 'font-family': 'Segoe UI, Arial, sans-serif' }) }));
+  const len = v => v == null ? 30 : 46 + 330 * Math.log(1 + v) / Math.log(1 + mx);
+  const ctx = $('hist').getContext('2d'), top = Math.max(C[0], ...C.slice(1)) + 1;
+  function hist(Kmax){ ctx.clearRect(0, 0, 560, 150); if (!Kmax) return;
+    const cnt = new Array(top + 1).fill(0); for (let k = 1; k <= Kmax; k++) cnt[C[k]]++;
+    const m = Math.max(...cnt), w = 540 / (top + 1); ctx.fillStyle = '#8f8372';
+    cnt.forEach((q, i) => ctx.fillRect(10 + i * w, 140 - 125 * q / m, Math.max(w - 2, 2), 125 * q / m));
+    ctx.fillStyle = '#D2281A'; ctx.fillRect(10 + C[0] * w + w / 2 - 3, 4, 6, 140); }
+  function draw(k, reveal, hl){ const v = states[k], h = H[k];
+    for (let i = 0; i < n; i++) { const f = clamp((reveal * (n + 8) - i) / 8), L = len(v[i]) * f, e = els[i], y2 = 44 + L;
+      e.edge.setAttribute('y2', y2); e.cord.setAttribute('y2', y2); e.glow.setAttribute('y2', y2);
+      e.glow.setAttribute('opacity', h[i] ? hl * f : 0);
+      if (v[i] == null || f < 1) { e.txt.textContent = ''; } else { e.txt.textContent = v[i];
+        e.txt.setAttribute('transform', `translate(${xs[i] + 4} ${y2 + 14}) rotate(60)`);
+        e.txt.setAttribute('fill', h[i] && hl > 0.5 ? '#D2281A' : '#2A211C'); e.txt.setAttribute('font-weight', h[i] && hl > 0.5 ? 700 : 400); } } }
+  $('tag').textContent = `${K.qu} · ${K.proc.toUpperCase()} · ${n} CUERDAS COLGANTES`;
+  const show = (id, on) => { $(id).style.opacity = on ? 1 : 0; };
+  // T = {reveal, hl, slow, fast, end}: tiempos locales en que termina cada fase
+  function render(t){
+    const reveal = clamp(t / T.reveal), hl = clamp((t - T.reveal) / 0.6);
+    let k = 0, Kmax = 0, cap;
+    if (t < T.reveal) cap = 'Así ve nuestra herramienta un quipu: cada cuerda en su posición, con su color y su valor.';
+    else if (t < T.hl) cap = T.capHl.replace('{n}', C[0]);
+    else if (t < T.slow) { const q = Math.floor((t - T.hl) / ((T.slow - T.hl) / T.nslow)); k = 1 + Math.min(q, T.nslow - 1); Kmax = k; cap = '¿Es mucho? Barajamos los mismos números y repetimos la búsqueda.'; }
+    else if (t < T.fast) { const p = (t - T.slow) / (T.fast - T.slow); k = Math.min(999, T.nslow + 1 + Math.floor(Math.pow(p, 1.7) * (999 - T.nslow))); Kmax = k; cap = 'Lo hacemos 999 veces.'; }
+    else { k = 0; Kmax = 999; cap = T.capEnd.replace('{m}', fmt(cum[999] / 999)).replace('{g}', ge[999]).replace('{n}', C[0]); }
+    draw(k, reveal, hl); $('cap').textContent = cap;
+    $('real').textContent = t >= T.reveal ? C[0] : '';
+    show('boxNow', t >= T.hl && t < T.fast); show('boxMean', Kmax > 0); show('boxHist', Kmax > 0);
+    $('now').textContent = k ? C[k] : '–'; $('nb').textContent = Kmax; $('mean').textContent = Kmax ? fmt(cum[Kmax] / Kmax) : '–';
+    hist(Kmax); }
+  return render;
+}
+
+const rA = khipu(D[0], 'A', 20261128, { reveal: 4.5, hl: 9.5, slow: 15.5, nslow: 3, fast: 23.5, capHl: '{n} cuerdas valen exactamente la suma de sus vecinas. Están en rojo.', capEnd: 'Por azar saldrían {m}. Barajados que llegan a {n}: {g} de 999. Estas cuentas son intencionales.' });
+const rB = khipu(D[1], 'B', 20261129, { reveal: 3, hl: 6.5, slow: 6.5, nslow: 0, fast: 13, capHl: 'Otro quipu, de otro sitio: {n} sumas.', capEnd: 'Aquí el azar da {m} y el quipu tiene {n}. Estas sumas son casualidad.' });
+
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const pA = { t: 0 }, pB = { t: 0 };
+tl.to(pA, { t: 29, duration: 29, ease: 'none', onUpdate: () => rA(pA.t) }, 6);
+tl.to(pB, { t: 18, duration: 18, ease: 'none', onUpdate: () => rB(pB.t) }, 35);
+[['#s1', 0], ['#s2', 6], ['#s3', 35], ['#s4', 53], ['#s5', 65], ['#s6', 74]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, t));
+tl.fromTo('#s1 h1', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.3);
+tl.fromTo('#s1 .lead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 1.4);
+tl.fromTo('#s4 .g1', { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power3.out' }, 55);
+tl.fromTo('#s4 .g1v', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 55.9);
+tl.fromTo('#s4 .g2', { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power3.out' }, 58);
+tl.fromTo('#s4 .g2v', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 58.9);
+tl.fromTo('#blind', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 60.5);
+['#i1', '#i2', '#i3'].forEach((s, i) => tl.fromTo(s, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, 65.6 + i * 1.6));
+tl.fromTo('#s6 h1', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 74.3);
+tl.fromTo('#s6 .lead', { opacity: 0 }, { opacity: 1, duration: 0.8 }, 75.3);
+window.__timelines['main'] = tl;
+rA(0); rB(0); tl.seek(0);
+</script>
+</body>
+</html>
