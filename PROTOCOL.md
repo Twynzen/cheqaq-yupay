@@ -177,3 +177,19 @@ Se reporta además su procedencia. El ranking es descriptivo.
 - **Margen temporal de v7.** El commit de v7 (00:40:10) es 16 s posterior al archivo de resultados F1 de confirmación (00:39:54). El desglose por sitio se calculó después (script subido a las 00:41:07). La frase «registrada antes de leer ningún resultado de confirmación» no es demostrable con el historial y se retira como garantía.
 - **P1.** El nulo 1/m (v6) supone que la posición del total es uniforme. No lo es: el total es el valor mayor y el valor mayor tiende a ir primero. Nulo post hoc: dentro de cada ficha, barajar los primeros valores entre los grupos completos con m ≥ 3, y contar los grupos donde la primera cuerda es la suma de las demás (al menos 2 sumandos no nulos). B = 1.999, semilla 20261129, `scripts/audit_p1.py`.
 - **Nada de esto es confirmatorio.** Se reporta como exploratorio en `RESULTADOS.md` §1 (H3) y §5.
+
+## v9 — Firma del modelo de Huánuco (sábado 28, tras la mentoría; post hoc respecto de v1–v8)
+- **Por qué.** El mentor indicó que el centro del reto es el modelo etnohistórico de Huánuco (QU10001, Alejo Rojas) y que del color interesa el patrón, no el significado. Esta sección fija la regla de parecido **antes de recorrer el corpus con ella**. Es posterior a todos los análisis de sumas y color, que ya habían usado las dos mitades; por eso se corre una sola vez sobre todas las fichas y se declara post hoc.
+- **Qué define al modelo (leído de la ficha y del protocolo de Rojas, no del corpus).** Es una cuenta de planificación: valores decimales, servicios en parejas de igual valor, subtotales redondos por grupo que **no** se anotan en una cuerda de total, y colores en series que cambian cuando cambia el grupo.
+- **Componentes (solo cuerdas de nivel 1; valor, posición y color).**
+  1. **REP, valores repetidos.** Número de pares de cuerdas vecinas del mismo grupo con el mismo valor conocido y mayor que cero.
+  2. **SUB, subtotales redondos.** Número de grupos con al menos dos cuerdas, todas con valor conocido, cuyo total es mayor que cero y múltiplo de 100.
+  3. **COL, patrón de color ligado a los grupos.** Pares vecinos del mismo grupo con el mismo código de color, más pares vecinos de grupos distintos con código distinto. Se compara el código tal cual; no se asigna significado a ningún color.
+  4. **DEC (descriptor).** Fracción de valores conocidos y mayores que cero que son múltiplos de 10. No cambia al barajar; solo ordena.
+- **Azar.** Se barajan las cuerdas completas dentro de la ficha (valor y color viajan juntos), con los grupos fijos en su posición. B = 999, semilla 20261128. Es el barajado que sugieren las bases para el nivel 3.
+- **Estadístico por ficha.** Z = z(REP) + z(SUB) + z(COL), con la media y la desviación de los 999 barajados de la propia ficha (un componente sin variación aporta 0). El p de Z y el de cada componente son (k+1)/(B+1), a una cola. BH con q = 0,05 sobre las fichas evaluables.
+- **Fichas evaluables.** Al menos 10 valores conocidos y al menos 2 grupos resueltos. Se reporta cuántas quedan fuera.
+- **Control.** La misma regla se aplica a la ficha del modelo con sus siete grupos (1–2, 3–6, 7–12, 13–21, 22–24, 25, 26). Si el modelo no supera su propio barajado, la firma no sirve y se dice.
+- **Nivel 1 (qué quipus son compatibles).** Fichas con q < 0,05 en Z. Se reporta el agregado real frente al azar por componente y por procedencia.
+- **Nivel 2 (cinco candidatos).** Entre las fichas arqueológicas con q < 0,05, se ordena por: (1) número de componentes con p < 0,05, de 3 a 0; (2) DEC de mayor a menor; (3) Z. Un quipu aparece una vez (su mejor ficha).
+- **Qué no afirma.** Un parecido es una estructura compatible con el género del modelo, no una lectura del quipu. No se buscan los totales 2.000 y 1.880 ni se fuerza la simetría: el propio modelo es asimétrico (700 frente a 580).
