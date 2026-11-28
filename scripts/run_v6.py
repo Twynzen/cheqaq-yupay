@@ -29,6 +29,8 @@ for f in fichas:
     d = {"qu": f.qu, "kh": f.kh, "n": f.n}
     pg = p1_groups(f.valor, gs); p1 += pg
     d["p1_grupos"] = len(pg); d["p1_borde"] = sum(1 for m, j in pg if j in (0, m - 1))
+    d["p1_primera"] = sum(1 for m, j in pg if j == 0); d["p1_ultima"] = sum(1 for m, j in pg if j == m - 1)
+    d["p1_ms"] = [m for m, _ in pg]
     r = c1_counts(f.color, gs, B, rng)
     if r is not None:
         c1 += r[0]; c1n += r[1]; d["c1_pares"] = r[1]; d["c1_identicos"] = int(r[0][0])
