@@ -1,6 +1,6 @@
 # Chiqaq Yupay: ¿suma o azar?
 
-**Equipo:** Daniel Castiblanco (Colombia) y Jhon (Costa Rica). Hackatón QUIPU, noviembre de 2026.
+**Equipo:** Daniel Castiblanco (Colombia) y Jhon Fallas (Costa Rica). Hackatón QUIPU, noviembre de 2026.
 
 *Chiqaq yupay* quiere decir en quechua «contar de verdad». Grafía pendiente de confirmar con una persona quechuahablante.
 
