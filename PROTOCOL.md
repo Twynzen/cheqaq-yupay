@@ -47,3 +47,12 @@ Entre las relaciones observadas, la fracción cuyo bloque sumado es homogéneo e
 
 ## Reglas de parada e interpretación
 Si el exceso no es significativo en confirmación, se reporta como resultado negativo. La significancia estadística no se interpreta como significado histórico: solo indica que el orden aritmético no es atribuible al azar intercambiable.
+
+## v2 — Familias F2, registradas antes de ejecutarlas (viernes ~20:45)
+El motivo es que el piloto F1 en descubrimiento no mostró exceso. Como las sumas clásicas de los Ascher son sobre todo relaciones entre grupos, se añaden dos familias. F1 se mantiene sin cambios.
+
+- **F2a**: una cuerda i, fuera del grupo G, cumple v[i] = suma(G), con |G| ≥ 2 y G completamente conocido. El estadístico es el número de esas cuerdas.
+- **F2b**: un grupo A de tamaño m ≥ 2 cumple A_j = B_j + C_j para todo j, siendo B y C otros dos grupos distintos de tamaño m. El estadístico es el número de esos grupos A.
+- Los grupos son los `grupo_uid` resueltos; los no resueltos se ignoran.
+- Nulos N1 y N2, B = 999, p = (k+1)/(B+1), corrección BH q = 0,05, igual que en v1.
+- Ambas familias se evalúan en confirmación una sola vez, junto con F1. El resultado principal es el conjunto {F1, F2a, F2b} × N1, con Bonferroni ×3 sobre los tests agregados.
