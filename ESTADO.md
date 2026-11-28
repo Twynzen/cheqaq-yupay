@@ -7,7 +7,7 @@ Actualizado: viernes 27 nov 2026, ~22:00 (hora de Colombia). Resumen vivo: qué 
 ## 0. Para el checkpoint 1 (22:00), en 5 líneas
 1. **Pregunta (nivel 3):** las «relaciones de suma» de los khipus que se citan en la literatura (70,9 % según KFG y 74 % según Medrano y Khosla), ¿superan lo que produce la **misma búsqueda** en khipus barajados?
 2. **Novedad:** la revisión de literatura no encontró ninguna calibración nula publicada de la búsqueda de sumas. Ni KFG, ni K-CAT, ni Medrano y Khosla comparan contra un nulo.
-3. **Piloto (solo descubrimiento, 256 fichas):** con la definición exacta del KFG, el 37,1 % de los khipus tiene sumas frente al **33,8 % de los khipus barajados**. La razón es 1,08 y no es significativa. Con sumas adyacentes (F1), la razón es 1,02.
+3. **Piloto (solo descubrimiento, 256 fichas):** con una aproximación a la definición del KFG (sus umbrales no tienen fuente confirmada, ver `ENCUADRE.md` §6), el 37,1 % de los khipus tiene sumas frente al **33,8 % de los khipus barajados**. La razón es 1,08 y no es significativa. Con sumas adyacentes (F1), la razón es 1,02.
 4. **El método funciona.** En el control negativo el falso positivo es del 2–3 %. En el control positivo detecta las sumas plantadas: 19 % con 1 por khipu, 50 % con 2 y 71 % con 4.
 5. **Pregunta para el mentor:** ¿es correcto que el reto excluya subsidiarias y cuerdas superiores (top cords)? Eso podría explicar por qué vemos el 37 % y no el 71 %. Y la clave: ¿hay khipus con relaciones de suma *conocidas* (por ejemplo, Puruchuco UR) que podamos usar como control positivo real?
 
@@ -70,12 +70,19 @@ Nota técnica: el nulo N2 no puede cambiar F2a por construcción (exceso exactam
 ## 6. Literatura (revisión T1, puntos clave)
 - **Khipu Field Guide:**
   - 70,9 % de khipus con al menos una relación de los Ascher.
-  - Umbrales fijados a mano: suma ≥ 11, al menos 3 sumandos, ventana ≤ 250. **Sin nulo.**
+  - **Sin nulo.**
+  - El 70,9 % sale de 464/654; en su página de conclusiones da 74 % (482/650).
+  - ⚠️ Los umbrales «suma ≥ 11, al menos 3 sumandos, ventana ≤ 250» **no están confirmados en la fuente**, así que nuestra KFG es una aproximación.
   - Su base para el «blanco como borde» (26 %) es marginal, no un nulo.
 - **K-CAT** (MIT, sobre los Excel del KFG): 72,6 %. Su propio informe dice que el detector «tests arithmetic identity only», es decir, cuenta igual una coincidencia tipo 1+2=3.
-- **Medrano y Khosla 2025** (DOI 10.1017/laq.2024.5): «Ascher formulae characterize at least 74% of khipus». En el resumen no aparece nulo; el texto completo está tras un muro de pago y queda **por verificar**.
-- **Contreras, arXiv 2026:** usa nulos por permutación para el clustering de khipus, no para las sumas. El tamaño del khipu explica el 42–70 % de la varianza. **Es el precedente más cercano y hay que verificar las referencias** antes de citarlo.
-- **Corrección histórica:** la reconstrucción de Huánuco viene de la visita de 1549 a los Chupaychu (Juan de Mori y Hernando Alonso Malpartida). La interpretación decimal clásica es de Catherine Julien (1988, *Ethnohistory* 35(3)). La visita de Íñigo Ortiz de Zúñiga es de 1562, que es otra fuente distinta.
+- **Medrano y Khosla, *LAQ* 36(2): 497–516** (en línea en 2024, impreso en 2025; DOI 10.1017/laq.2024.5): «at least 74% of khipus». Ni el resumen ni la página visible mencionan un nulo. El texto completo está tras un muro de pago: Jhon lo puede conseguir por la universidad.
+- **Contreras, arXiv:2607.00185 (v2) y 2610.38580:** ✅ ambos existen. Usa un nulo por permutación de rasgos, pero sus p-valores son gaussianos. **No calibra la búsqueda de sumas.**
+- **Corrección histórica:** la reconstrucción de Huánuco viene de la visita de 1549 a los Chupaychu («Mori y Malpartida [1549] 1967»; los nombres de pila no están confirmados). La interpretación decimal clásica es de Catherine Julien (1988, *Ethnohistory* 35(3): 257–279, DOI 10.2307/481802). La visita de Íñigo Ortiz de Zúñiga es de 1562, que es otra fuente distinta.
+
+## 6b. Metadatos del corpus (agregados)
+- 600 quipus de 49 museos. Procedencia conocida en 375, de 58 sitios.
+- **No hay campo de época ni de género. No hay ningún quipu de Collata. Solo hay cuerdas de nivel 1** en toda la base.
+- 24 quipus del Museo de Sitio Puruchuco: posible control positivo con las sumas que publicaron Urton y Brezine en 2005 [verificar].
 
 ## 7. Reglas que estamos cumpliendo
 - El corpus no se publica ni va a git. Claude solo ve esquema y salidas agregadas.
