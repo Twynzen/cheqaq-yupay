@@ -28,3 +28,17 @@ Las 10 slides. Se añaden la fórmula de Incahuasi (slide 6), el color (slide 7)
 8. **«F2a dio exceso en confirmación.»** Sí: 453 frente a 294. No lo hubo en la otra mitad y se concentra en pocos quipus de Leymebamba. Lo declaramos no concluyente, y decimos que esa decisión fue posterior a ver los datos.
 9. **«¿Cuánto hizo la IA?»** El código, el protocolo, los análisis y la redacción. Nosotros dirigimos, decidimos y revisamos. Está en `AI_USAGE.md`. La IA trabajó con conteos agregados, no con filas del corpus.
 10. **«¿Qué harían con una semana más?»** Aplicar el mismo método a torsión, tipo de nudo y fibra; pedir las subsidiarias; y cotejar las candidatas con el Open Khipu Repository.
+
+## Lo que pide la organización para el pitch (reglas del sábado)
+3 minutos de exposición y 2 de preguntas. Piden tres cosas: cómo funciona el producto, qué técnicas se usaron y **cómo se ve el quipu en la solución**. Las variables sugeridas son valor, posición y color: son exactamente las nuestras.
+
+## Guion del video de demo (2 min 30 s, grabando la pantalla)
+Abrir `reports/private/demo.html` en el navegador a pantalla completa.
+1. **(0:00–0:20) Qué es.** «Esto es un quipu de Incahuasi tal como lo ve nuestra herramienta: cada línea es una cuerda, en su posición, con su color y con su valor. En rojo, las cuerdas cuyo valor es la suma exacta de sus vecinas. Este tiene 16.»
+2. **(0:20–0:40) La pregunta.** «¿Son 16 muchas? Depende de cuántas saldrían por casualidad con estos mismos números.» Pulsar **Barajar una vez** dos o tres veces. «Mismos números, otro orden: casi no queda ninguna.»
+3. **(0:40–1:05) La técnica.** Pulsar **Barajar 999 veces**. «Repetimos la misma búsqueda sobre 999 copias barajadas. El promedio por azar es menor que 1 y ninguna copia llega a 16. Estas sumas son intencionales.» Señalar que la cuerda roja es siempre la primera del grupo: «el total va primero y luego las partes».
+4. **(1:05–1:35) El contraste.** Elegir **QU0041 · Pachacamac** y pulsar **Barajar 999 veces**. «Este tiene 5 sumas. Pero barajado da 5 y media en promedio. Aquí las sumas son lo que produce el azar.»
+5. **(1:35–2:10) El resultado.** Pasar al deck, slide 5. «Hicimos esto con 519 quipus, con una mitad guardada para comprobar. Fuera de Incahuasi: 488 sumas frente a 485 por azar. En Incahuasi: 56 frente a 7,5. El método no sabía de dónde venía cada quipu.»
+6. **(2:10–2:30) Rigor y cierre.** Slide 8. «Una auditoría independiente corrigió tres de nuestras afirmaciones y está documentado. Todo es reproducible: código, protocolo y pruebas están en el repositorio.»
+
+Para grabar en Windows: con el navegador en primer plano, `Win + Alt + R` inicia y detiene la grabación (queda en Videos\Capturas). El micrófono se activa con `Win + Alt + M`.

@@ -23,6 +23,22 @@ El detalle, con lo que no se sostuvo y lo que corrigió la auditoría adversaria
 | `AI_USAGE.md` | Declaración de uso de IA |
 | `ESTADO.md` | Estado del trabajo y resultados de descubrimiento |
 
+## Uso del corpus
+- **Versión:** corpus oficial de la hackatón, versión 2026-11-22 (derivado del Open Khipu Repository 2.1.0), en SQLite.
+- **Campos usados:** de la vista `reto_color_valor_posicion`: `codigo_qu`, `codigo_kh`, `posicion`, `cuerda_uid`, `valor`, `estado_valor`, `color`, `estado_color`, `grupo_uid` y `grupo_particion`. De `quipus`: `procedencia`, solo para resumir resultados por sitio, nunca dentro de las pruebas. De `catalogo_colores`: `r`, `g`, `b`, solo para dibujar la demo.
+- **Qué hicimos con ellos:** las tres variables sugeridas por la organización. Con el **valor** buscamos sumas; con la **posición** definimos vecindad y grupos; con el **color** medimos límites de grupo y orden repetido. Cada búsqueda se compara con la misma búsqueda sobre copias barajadas del mismo quipu.
+- **Qué no hicimos:** una cuerda sin nudos no se cuenta como cero (salvo en un análisis de sensibilidad declarado). No se concatenan fichas KH distintas. No se usan datos externos.
+- **El corpus no está en este repositorio.** `data/` y `reports/private/` están fuera de git. Aquí solo hay código, protocolo y conteos agregados.
+
+## Uso de IA
+Usamos Claude (Anthropic) mediante Claude Code para escribir el protocolo, el código, las pruebas, los análisis y la redacción, y para una auditoría adversarial del propio trabajo. Las personas dirigieron, decidieron y revisaron. El detalle está en `AI_USAGE.md`.
+
+## Demo
+```
+python -I scripts/demo_view.py DB QU0488 QU0041 QU0489
+```
+Genera `reports/private/demo.html`: dibuja cada quipu con su valor, posición y color, marca en rojo las cuerdas suma y permite barajarlo 999 veces en el navegador para comparar con el azar. El archivo contiene valores del corpus y no se publica.
+
 ## Método
 - **Unidad:** ficha (`codigo_qu`, `codigo_kh`). Partición 50/50 por familia de duplicados en descubrimiento y confirmación (`scripts/split.py`, semilla 20261127). La confirmación se ejecutó una sola vez.
 - **Búsquedas:** F1 (cuerda = suma de 2 a 12 vecinas), F2a (cuerda = total de otro grupo), F2b (grupo = grupo + grupo), aproximación KFG, F3 (entre quipus del mismo sitio).
@@ -56,4 +72,4 @@ Las salidas van a `reports/private/` (fuera de git): solo conteos agregados por 
 - La estadística señala dónde hay estructura, no qué se contaba.
 
 ## Licencia
-TODO: confirmar con Daniel y con la organización.
+MIT (ver `LICENSE`). El corpus tiene sus propias condiciones y no forma parte de este repositorio.
