@@ -1,0 +1,49 @@
+# PROTOCOL — v1 (pre-registro, congelado antes de ver la partición de confirmación)
+
+Fecha de congelación: 2026-11-27, viernes por la noche (hora de Colombia). Cualquier cambio posterior se registra como v2 en `DECISIONS.md`, con su motivo; v1 no se borra.
+
+## Pregunta (nivel 3: regularidad frente a coincidencia)
+Las relaciones de «cuerda suma» que se observan en los khipus del corpus, ¿superan lo que produce **la misma búsqueda** sobre khipus nulos que conservan exactamente los valores, los vacíos y la estructura?
+
+- **H0:** dado el multiconjunto de valores de cada ficha (y de cada grupo, en N2), el orden observado no produce más cuerdas suma que un orden intercambiable.
+- **H1:** el orden observado produce más cuerdas suma que el nulo.
+
+## Unidad
+La unidad es la ficha `(codigo_qu, codigo_kh)`. Nunca se concatenan fichas KH. Solo entran cuerdas colgantes de nivel 1, ordenadas por `posicion` y `cuerda_uid`. Una ficha es evaluable si tiene al menos 5 valores completos.
+
+## Datos ausentes
+`valor` vacío se trata como desconocido, no como cero. Una ventana que contenga un desconocido no es evaluable.
+
+**Sensibilidad S1**, declarada aparte: `sin_nudos_registrados` se trata como 0. Nunca es el resultado principal.
+
+## Familia de relaciones F1 (búsqueda completa, la misma en reales y en nulos)
+La cuerda i es una cuerda suma si `v[i]` es igual a la suma de un bloque contiguo de L cuerdas inmediatamente antes o inmediatamente después de ella, con 2 ≤ L ≤ 12. La tolerancia es 0 (coincidencia exacta).
+
+Sensibilidades declaradas: L máximo ∈ {6, 20} y tolerancia ∈ {1}.
+
+## Estadístico
+- `S` = número de cuerdas suma de la ficha.
+- `p` por ficha = (k+1)/(B+1), donde k es el número de réplicas nulas con S ≥ S_obs y B = 999.
+- La corrección por comparaciones múltiples se hace con Benjamini–Hochberg, q = 0,05, sobre las fichas evaluables de cada partición.
+- Agregados: fracción de fichas con al menos una cuerda suma (observada frente a nula); exceso total = ΣS_obs − ΣE[S_nulo], con IC 95 % por bootstrap sobre fichas; número de fichas significativas tras BH.
+
+## Modelos nulos
+- **N1**: permutación de valores conocidos dentro de la ficha. Conserva el multiconjunto de valores y las posiciones de los vacíos.
+- **N2**: permutación dentro de cada grupo resuelto (conserva la magnitud de cada grupo); las cuerdas sin grupo se permutan entre sí. Es el nulo más exigente para las sumas dentro de un grupo.
+
+## Partición
+Se divide por `grupo_particion` (582 familias, una QU cada una). La partición es aleatoria 50/50 con semilla 20261127, en `scripts/split.py`.
+
+- **Descubrimiento:** se usa para el piloto, el benchmark y para ajustar únicamente los aspectos de ingeniería.
+- **Confirmación:** se ejecuta **una sola vez** con este protocolo.
+
+## Hipótesis auxiliar A1 (color, H4/H9)
+Entre las relaciones observadas, la fracción cuyo bloque sumado es homogéneo en color, o cuya cuerda suma tiene un color distinto de sus vecinas, ¿es mayor que la de las relaciones que encuentra la misma búsqueda en réplicas N1, con los colores fijos? El p se calcula por permutación, como (k+1)/(B+1).
+
+## Controles
+- **Positivo sintético:** se plantan cuerdas suma en réplicas N1 y se mide la potencia de detección.
+- **Negativo:** réplicas N1 analizadas como si fueran reales; la tasa de rechazo debe quedar cerca de 5 %.
+- **Documental:** QU10001, modelo de Huánuco, verificado (2.000 / 1.880). Es una reconstrucción moderna y no cuenta como evidencia arqueológica.
+
+## Reglas de parada e interpretación
+Si el exceso no es significativo en confirmación, se reporta como resultado negativo. La significancia estadística no se interpreta como significado histórico: solo indica que el orden aritmético no es atribuible al azar intercambiable.

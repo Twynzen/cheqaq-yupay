@@ -1,0 +1,6 @@
+data/
+*.sqlite
+*.zip
+__pycache__/
+.venv/
+reports/private/

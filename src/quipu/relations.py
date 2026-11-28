@@ -1,0 +1,77 @@
+"""Familia F1 (pre-registrada): cuerda suma adyacente.
+
+Una cuerda i es 'cuerda suma' si v[i] == suma de un bloque contiguo de L cuerdas (2 <= L <= lmax)
+inmediatamente antes (i-L..i-1) o inmediatamente después (i+1..i+L), dentro de la misma ficha,
+con todos los valores completos (sin NaN). Tolerancia absoluta `tol` (0 = exacta, análisis principal).
+"""
+from __future__ import annotations
+import numpy as np
+
+
+def _windows(V: np.ndarray, L: int):
+    """V: (B, n) con NaN. Devuelve (sum_prev, valid_prev, sum_next, valid_next), cada uno (B, n)."""
+    B, n = V.shape
+    known = np.isfinite(V)
+    X = np.where(known, V, 0.0)
+    P = np.zeros((B, n + 1))
+    P[:, 1:] = np.cumsum(X, axis=1)
+    K = np.zeros((B, n + 1), dtype=np.int32)
+    K[:, 1:] = np.cumsum(known, axis=1)
+    sp = np.full((B, n), np.nan)
+    vp = np.zeros((B, n), bool)
+    sn = np.full((B, n), np.nan)
+    vn = np.zeros((B, n), bool)
+    if n > L:
+        i = np.arange(L, n)  # bloque previo i-L .. i-1
+        sp[:, i] = P[:, i] - P[:, i - L]
+        vp[:, i] = (K[:, i] - K[:, i - L]) == L
+        j = np.arange(0, n - L)  # bloque siguiente j+1 .. j+L
+        sn[:, j] = P[:, j + L + 1] - P[:, j + 1]
+        vn[:, j] = (K[:, j + L + 1] - K[:, j + 1]) == L
+    return sp, vp, sn, vn
+
+
+def sum_cord_matrix(V: np.ndarray, lmax: int = 12, tol: float = 0.0) -> np.ndarray:
+    """(B, n) bool: la cuerda i es cuerda suma (F1) en la réplica b."""
+    V = np.atleast_2d(np.asarray(V, dtype=float))
+    known = np.isfinite(V)
+    hit = np.zeros(V.shape, bool)
+    for L in range(2, lmax + 1):
+        sp, vp, sn, vn = _windows(V, L)
+        with np.errstate(invalid="ignore"):
+            hit |= known & vp & (np.abs(V - sp) <= tol)
+            hit |= known & vn & (np.abs(V - sn) <= tol)
+    return hit
+
+
+def sum_cord_detail(v: np.ndarray, lmax: int = 12, tol: float = 0.0):
+    """Lista de relaciones (i, lado, L) de una ficha observada (para reportes y análisis de color)."""
+    v = np.asarray(v, dtype=float)
+    out = []
+    for L in range(2, lmax + 1):
+        sp, vp, sn, vn = _windows(v[None, :], L)
+        for i in range(len(v)):
+            if not np.isfinite(v[i]):
+                continue
+            if vp[0, i] and abs(v[i] - sp[0, i]) <= tol:
+                out.append((i, "prev", L))
+            if vn[0, i] and abs(v[i] - sn[0, i]) <= tol:
+                out.append((i, "next", L))
+    return out
+
+
+def sum_cords_reference(v, lmax=12, tol=0.0):
+    """Implementación ingenua de referencia (para pruebas de equivalencia)."""
+    n = len(v)
+    res = np.zeros(n, bool)
+    for i in range(n):
+        if not np.isfinite(v[i]):
+            continue
+        for L in range(2, lmax + 1):
+            for idx in (list(range(i - L, i)), list(range(i + 1, i + 1 + L))):
+                if idx[0] < 0 or idx[-1] >= n:
+                    continue
+                w = [v[k] for k in idx]
+                if all(np.isfinite(w)) and abs(v[i] - sum(w)) <= tol:
+                    res[i] = True
+    return res
