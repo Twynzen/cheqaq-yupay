@@ -1,14 +1,12 @@
 # Justificación de cada decisión y evidencia de lo hecho
 
-Este documento responde a una pregunta del mentor: por qué se eligió cada cosa y dónde está la prueba de lo que se hizo. Cada decisión tiene su razón, lo que pasaría si se cambiara y el archivo donde se puede comprobar. Al final hay una lista de lo que no pudimos justificar del todo.
+Cada decisión del proyecto, con su razón, lo que pasaría si se cambiara y el archivo donde se comprueba. Al final está lo que no pudimos justificar del todo.
 
 ## 1. La idea en una frase
 
 Un patrón en un quipu solo cuenta como regularidad si aparece más veces en el quipu real que en el mismo quipu con las cuerdas en otro orden. Todo lo demás son decisiones sobre cómo hacer esa comparación de forma justa.
 
 ## 2. Por qué 999 barajados
-
-Es la decisión por la que más se pregunta, así que va primero y con números.
 
 **Qué significa.** Cada quipu se compara con 999 copias de sí mismo en las que solo cambia el orden. El valor p es la fracción de copias que igualan o superan al quipu real.
 
@@ -50,12 +48,12 @@ El resultado no depende de haber elegido 999 ni de la semilla. Comando: `python 
 | Comparaciones múltiples | Benjamini-Hochberg, q = 0,05 | Con 425 fichas, unas 21 darían p < 0,05 por pura casualidad. BH limita al 5 % la proporción esperada de falsos hallazgos entre los declarados (Benjamini y Hochberg 1995) | Sin corrección se declararían 207 fichas en vez de 176. Bonferroni sería tan estricto que casi no detectaría nada |
 | Unidad | La ficha (`codigo_qu`, `codigo_kh`) | Un mismo quipu puede tener más de un registro. Unirlos crearía relaciones entre descripciones distintas del mismo objeto | Se inflarían las coincidencias |
 | Cuerda sin valor | «Sin dato», nunca cero | Lo piden las bases: un campo vacío no es un cero. Un cero inventado crea sumas triviales (x = x + 0) | En el análisis de sumas, tratar los vacíos como cero hace aparecer un exceso que no está en el análisis principal. Está reportado como sensibilidad S1 |
-| Qué cuerdas | Solo las colgantes de nivel 1 | Es lo que trae el reto, y el mentor confirmó que solo cuentan las cuerdas mostradas | No aplicable: no tenemos subsidiarias |
+| Qué cuerdas | Solo las colgantes de nivel 1 | Es lo que trae el corpus del reto, que trabaja con las cuerdas mostradas | No aplicable: no tenemos subsidiarias |
 | Mínimo para evaluar una ficha | 5 valores conocidos (sumas); 10 valores y 2 grupos (firma de Huánuco) | Con menos cuerdas hay tan pocos órdenes posibles que el barajado no puede distinguir nada. Sin dos grupos no existe «dentro» ni «entre» grupos | Bajar el mínimo añade fichas que nunca podrían dar un resultado; subirlo descarta quipus pequeños. Se reporta cuántas quedan fuera: 162 de 587 |
 | Los tres rasgos de la firma | Valores repetidos, subtotales múltiplos de 100, color ligado a los grupos | Se leyeron del modelo, no del corpus: parejas como 400 y 400; grupos que suman 800, 700 y 800; colores que cambian con el grupo | Otros rasgos del modelo, como sus dos mitades, no se pueden medir con valor, posición y color (ver `lab/dualidad.md`) |
 | Subtotal «redondo» | Múltiplo de 100 | Es la escala de los subtotales del modelo | Con múltiplos de 10 casi cualquier grupo decimal contaría y el rasgo no distinguiría nada |
 | Motivos | Ventanas de cuatro cuerdas del mismo grupo | Son los dos casos del modelo: 150, 150, 200, 200 y 120, 60, 120, 60 | Ventanas más largas no aparecen en el modelo |
-| Color | El código tal cual, sin significado | Lo pidió el mentor: el patrón del color, no su significado. Las bases dicen lo mismo | Asignar significados sería una interpretación que los datos no sostienen |
+| Color | El código tal cual, sin significado | Lo que se puede medir es el patrón: si el color se mantiene o cambia. Las bases piden comparar los códigos sin suponer que un color equivale siempre a lo mismo | Asignar significados sería una interpretación que los datos no sostienen |
 | Sumas: coincidencia | Exacta | Una tolerancia hace que casi cualquier número «sume» a algo | Sensibilidad con tolerancia 1 declarada en el protocolo |
 | Sumas: tamaño del bloque | De 2 a 12 cuerdas vecinas, con al menos dos sumandos distintos de cero | Un bloque de 1 es una repetición, no una suma. Los sumandos nulos crean sumas triviales | Sensibilidades con máximo 6 y 20 declaradas en el protocolo |
 | Dos mitades (análisis de sumas) | 50/50 por familia de duplicados; la segunda se usó una sola vez | Explorar y comprobar con los mismos datos hace parecer real lo que es casual. Separar por familia evita que un duplicado esté en las dos mitades | Sin la mitad guardada no se podría decir que Incahuasi «se repite» |
@@ -95,7 +93,7 @@ Las horas son las de los commits de git, en hora de Colombia.
 | Sáb 28, 00:06–00:41 | Protocolo v5 a v7: color, estructura e hipótesis de Incahuasi | `36e10aa` a `7a34833` |
 | Sáb 28, 00:56 | Confirmación ejecutada una sola vez | `9226a4b` |
 | Sáb 28, 06:54 | Primera auditoría: corrige tres afirmaciones sobre Incahuasi | `e62c203` |
-| Sáb 28, 18:52 | Tras la mentoría: firma del modelo de Huánuco, registrada antes de recorrer el corpus | `6ef2225` |
+| Sáb 28, 18:52 | Firma del modelo de Huánuco, registrada antes de recorrer el corpus | `6ef2225` |
 | Sáb 28, 19:07 | Motivos del modelo, registrados antes de buscarlos | `ceb8e69` |
 | Sáb 28, 19:11–19:27 | Cinco líneas exploratorias hacia la lectura, cada una con su regla previa | `057e52f`, `57fbf8c` |
 | Sáb 28, 19:32 | Segunda auditoría: rebaja la cifra de los motivos | `594a82c` |
@@ -107,7 +105,7 @@ Las horas son las de los commits de git, en hora de Colombia.
 
 - **El máximo de 12 cuerdas en una suma.** Se fijó antes de mirar los datos como una ventana moderada, con sensibilidades a 6 y 20. No hay una razón histórica para el 12.
 - **Los mínimos de 5 y 10 valores.** Son umbrales razonables fijados de antemano, no optimizados. Otros valores cercanos serían igual de defendibles.
-- **La firma de Huánuco es posterior a la mentoría.** La regla se escribió antes de recorrer el corpus con ella, pero después de haber visto el corpus en los análisis de sumas. No hubo mitad guardada para esta parte.
+- **La firma de Huánuco es posterior a los análisis de sumas.** La regla se escribió antes de recorrer el corpus con ella, pero cuando el corpus ya se había visto en esos análisis. No hubo mitad guardada para esta parte.
 - **La hipótesis de Incahuasi.** Entre la primera corrida de confirmación y el commit de la hipótesis hay 16 segundos. No se puede demostrar con git que se registró antes. El efecto ya estaba en la primera mitad.
 - **Los criterios parecidos a los del Khipu Field Guide.** Sus umbrales no tienen una fuente publicada que hayamos podido verificar. Por eso se llama «aproximación».
 - **Las citas de la visita de 1549.** Vienen de la presentación de Alejo Rojas. No las hemos cotejado con la edición de Murra de 1967.
