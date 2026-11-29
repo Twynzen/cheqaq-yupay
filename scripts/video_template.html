@@ -26,6 +26,7 @@ h2 { font-family:Georgia, serif; font-size:68px; line-height:1.12; font-weight:6
 .stats { position:absolute; left:100px; top:790px; width:1720px; display:flex; gap:70px; align-items:flex-end; }
 .num { font-family:Georgia, serif; font-size:118px; line-height:1; font-weight:600; }
 .num.r { color:var(--clay); }
+.vs { color:var(--soft); font-size:70px; }
 .lab { font-size:28px; color:var(--soft); margin-top:8px; max-width:330px; line-height:1.25; }
 .tag { position:absolute; left:100px; top:90px; font-size:26px; font-weight:600; letter-spacing:4px; color:var(--clay); }
 .brow { display:flex; align-items:center; gap:28px; margin-top:22px; }
@@ -45,12 +46,12 @@ h2 { font-family:Georgia, serif; font-size:68px; line-height:1.12; font-weight:6
 
   <div id="s1" class="clip scene dark" data-start="0" data-duration="6" data-track-index="0">
     <div class="eyebrow">HACKATÓN QUIPU 2026 · DEMO</div>
-    <h1>Ch'eqaq Yupay:<br>¿suma o azar?</h1>
-    <div class="lead">Tres de cada cuatro quipus tienen cuerdas que suman a otras. ¿Cuántas de esas sumas son casualidad?</div>
+    <h1>Ch'eqaq Yupay:<br>¿patrón o azar?</h1>
+    <div class="lead">¿Qué quipus se parecen al modelo de Huánuco, y cómo sabemos que no es casualidad?</div>
     <div class="foot">Daniel Castiblanco · John Fallas</div>
   </div>
 
-  <div id="s2" class="clip scene" data-start="6" data-duration="29" data-track-index="0">
+  <div id="s2" class="clip scene" data-start="24" data-duration="29" data-track-index="0">
     <div class="tag" id="tagA"></div>
     <div class="cap" id="capA"></div>
     <div class="kwrap"><svg id="svgA" width="1720" height="500"></svg></div>
@@ -62,43 +63,42 @@ h2 { font-family:Georgia, serif; font-size:68px; line-height:1.12; font-weight:6
     </div>
   </div>
 
-  <div id="s3" class="clip scene" data-start="35" data-duration="18" data-track-index="0">
-    <div class="tag" id="tagB"></div>
-    <div class="cap" id="capB"></div>
-    <div class="kwrap"><svg id="svgB" width="1720" height="500"></svg></div>
+  <div id="sM" class="clip scene" data-start="6" data-duration="18" data-track-index="0">
+    <div class="tag">MODELO DE HUÁNUCO · 1549 · 26 CUERDAS COLGANTES</div>
+    <div class="cap" id="capM"></div>
+    <div class="kwrap"><svg id="svgM" width="1720" height="500"></svg></div>
     <div class="stats">
-      <div><div class="num r" id="realB">0</div><div class="lab">sumas en el quipu real</div></div>
-      <div id="boxNowB"><div class="num" id="nowB">–</div><div class="lab">sumas en este barajado</div></div>
-      <div id="boxMeanB"><div class="num" id="meanB">–</div><div class="lab">promedio por azar, <span id="nbB">0</span> barajados</div></div>
-      <div id="boxHistB"><canvas id="histB" width="560" height="150"></canvas><div class="lab" style="max-width:560px">sumas por barajado (gris) · quipu real (rojo)</div></div>
+      <div id="bx1"><div class="num r">9 <span class="vs">/ 3,2</span></div><div class="lab">valores repetidos · real / barajado</div></div>
+      <div id="bx2"><div class="num r">3 <span class="vs">/ 0,6</span></div><div class="lab">subtotales redondos · real / barajado</div></div>
+      <div id="bx3"><div class="num r">18 <span class="vs">/ 9,8</span></div><div class="lab">patrón de color · real / barajado</div></div>
     </div>
   </div>
 
   <div id="s4" class="clip scene dark" data-start="53" data-duration="12" data-track-index="0">
-    <div class="eyebrow">519 QUIPUS · MITAD GUARDADA PARA COMPROBAR</div>
-    <h2>Las sumas reales están en un archivo: los almacenes incas de Incahuasi</h2>
+    <div class="eyebrow">425 FICHAS EVALUABLES · 999 BARAJADOS CADA UNA</div>
+    <h2>176 fichas comparten la estructura del modelo por encima del azar</h2>
     <div class="sep"></div>
-    <div class="brow"><div class="bl">Incahuasi, sumas reales</div><div class="bf g1" style="width:900px"></div><div class="bv g1v">56</div></div>
-    <div class="brow"><div class="bl">Incahuasi, por azar</div><div class="bf n g1" style="width:120px"></div><div class="bv g1v">7,5</div></div>
+    <div class="brow"><div class="bl">Valores repetidos, reales</div><div class="bf g1" style="width:900px"></div><div class="bv g1v">2.302</div></div>
+    <div class="brow"><div class="bl">Valores repetidos, por azar</div><div class="bf n g1" style="width:524px"></div><div class="bv g1v">1.341</div></div>
     <div class="sep"></div>
-    <div class="brow"><div class="bl">Resto del corpus, reales</div><div class="bf g2" style="width:900px"></div><div class="bv g2v">488</div></div>
-    <div class="brow"><div class="bl">Resto del corpus, por azar</div><div class="bf n g2" style="width:894px"></div><div class="bv g2v">485</div></div>
-    <div class="foot" id="blind">El método nunca usa la procedencia: los señaló a ciegas. Cada par de barras tiene su propia escala.</div>
+    <div class="brow"><div class="bl">Patrón de color, real</div><div class="bf g2" style="width:900px"></div><div class="bv g2v">19.142</div></div>
+    <div class="brow"><div class="bl">Patrón de color, por azar</div><div class="bf n g2" style="width:581px"></div><div class="bv g2v">12.358</div></div>
+    <div class="foot" id="blind">Solo seis quipus tienen los tres rasgos del modelo. Cada par de barras tiene su propia escala.</div>
   </div>
 
   <div id="s5" class="clip scene" data-start="65" data-duration="9" data-track-index="0">
     <div class="eyebrow">CÓMO SABEMOS QUE NO NOS ENGAÑAMOS</div>
     <div class="items">
-      <div class="item" id="i1"><div class="k">999</div><div class="t">barajados por quipu, con la misma búsqueda completa sobre cada uno.</div></div>
-      <div class="item" id="i2"><div class="k">2 mitades</div><div class="t">una para explorar; la otra se usó una sola vez, para comprobar.</div></div>
-      <div class="item" id="i3"><div class="k">Auditoría</div><div class="t">independiente: corrigió tres afirmaciones nuestras, y está documentado.</div></div>
+      <div class="item" id="i1"><div class="k">999</div><div class="t">barajados por quipu, con la misma regla sobre cada uno.</div></div>
+      <div class="item" id="i2"><div class="k">Antes</div><div class="t">la regla del modelo quedó escrita en git antes de recorrer el corpus.</div></div>
+      <div class="item" id="i3"><div class="k">Sumas</div><div class="t">anotadas en una cuerda: solo superan el azar en Incahuasi, 56 frente a 7,5.</div></div>
     </div>
     <div class="foot">Código, protocolo con commits, 24 pruebas y declaración de uso de IA en el repositorio.</div>
   </div>
 
   <div id="s6" class="clip scene accent" data-start="74" data-duration="6" data-track-index="0">
     <div class="eyebrow" style="color:#2A211C">CH'EQAQ YUPAY</div>
-    <h1 style="font-size:120px">Contar coincidencias no basta.</h1>
+    <h1 style="font-size:120px">Un parecido no es una traducción.</h1>
     <div class="lead" style="color:#2A211C">Valor, posición y color, medidos contra el azar.</div>
     <div class="foot" style="color:#2A211C">Daniel Castiblanco · John Fallas · Hackatón QUIPU 2026</div>
   </div>
@@ -159,7 +159,7 @@ function khipu(K, sfx, seed, T){
   function render(t){
     const reveal = clamp(t / T.reveal), hl = clamp((t - T.reveal) / 0.6);
     let k = 0, Kmax = 0, cap;
-    if (t < T.reveal) cap = 'Así ve nuestra herramienta un quipu: cada cuerda en su posición, con su color y su valor.';
+    if (t < T.reveal) cap = 'El mismo barajado, en un quipu real del corpus: cada cuerda con su posición, su color y su valor.';
     else if (t < T.hl) cap = T.capHl.replace('{n}', C[0]);
     else if (t < T.slow) { const q = Math.floor((t - T.hl) / ((T.slow - T.hl) / T.nslow)); k = 1 + Math.min(q, T.nslow - 1); Kmax = k; cap = '¿Es mucho? Barajamos los mismos números y repetimos la búsqueda.'; }
     else if (t < T.fast) { const p = (t - T.slow) / (T.fast - T.slow); k = Math.min(999, T.nslow + 1 + Math.floor(Math.pow(p, 1.7) * (999 - T.nslow))); Kmax = k; cap = 'Lo hacemos 999 veces.'; }
@@ -172,15 +172,52 @@ function khipu(K, sfx, seed, T){
   return render;
 }
 
-const rA = khipu(D[0], 'A', 20261128, { reveal: 4.5, hl: 9.5, slow: 15.5, nslow: 3, fast: 23.5, capHl: '{n} cuerdas valen exactamente la suma de sus vecinas. Están en rojo.', capEnd: 'Por azar saldrían {m}. Barajados que llegan a {n}: {g} de 999. Estas cuentas son intencionales.' });
-const rB = khipu(D[1], 'B', 20261129, { reveal: 3, hl: 6.5, slow: 6.5, nslow: 0, fast: 13, capHl: 'Otro quipu, de otro sitio: {n} sumas.', capEnd: 'Aquí el azar da {m} y el quipu tiene {n}. Estas sumas son casualidad.' });
+function model(M){
+  const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('svgM'), n = M.v.length;
+  const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
+  const xs = []; let x = 70; for (let i = 0; i < n; i++) { if (i && M.g[i] !== M.g[i - 1]) x += 44; xs.push(x); x += 52; }
+  mk('line', { x1: 30, y1: 44, x2: x, y2: 44, stroke: '#2A211C', 'stroke-width': 8, 'stroke-linecap': 'round' });
+  const mx = Math.max(...M.v), len = v => 46 + 280 * Math.log(1 + v) / Math.log(1 + mx);
+  const rep = new Array(n).fill(false);
+  for (let i = 0; i + 1 < n; i++) if (M.g[i] === M.g[i + 1] && M.v[i] === M.v[i + 1]) { rep[i] = true; rep[i + 1] = true; }
+  const els = xs.map((px, i) => ({
+    glow: mk('line', { x1: px, y1: 44, x2: px, y2: 44, stroke: '#D2281A', 'stroke-width': 24, 'stroke-linecap': 'round', opacity: 0 }),
+    edge: mk('line', { x1: px, y1: 44, x2: px, y2: 44, stroke: '#2A211C', 'stroke-width': 15, 'stroke-linecap': 'round' }),
+    cord: mk('line', { x1: px, y1: 44, x2: px, y2: 44, stroke: M.c[i] || '#9a8f80', 'stroke-width': 11, 'stroke-linecap': 'round' }),
+    mix: M.c2[i] ? mk('line', { x1: px, y1: 44, x2: px, y2: 44, stroke: M.c2[i], 'stroke-width': 11, 'stroke-dasharray': '14 16' }) : null,
+    txt: mk('text', { 'font-size': 20, 'font-family': 'Segoe UI, Arial, sans-serif', 'text-anchor': 'middle', fill: '#2A211C' }) }));
+  const groups = []; for (let i = 0; i < n; i++) { const g = groups[groups.length - 1]; if (g && g.id === M.g[i]) { g.b = i; g.t += M.v[i]; } else groups.push({ id: M.g[i], a: i, b: i, t: M.v[i] }); }
+  const subs = groups.filter(g => g.b > g.a).map(g => ({ g, round: g.t % 100 === 0,
+    br: mk('line', { x1: xs[g.a] - 14, y1: 452, x2: xs[g.b] + 14, y2: 452, stroke: g.t % 100 === 0 ? '#D2281A' : '#8f8372', 'stroke-width': 4, opacity: 0 }),
+    tx: mk('text', { x: (xs[g.a] + xs[g.b]) / 2, y: 486, 'font-size': 30, 'font-weight': 700, 'text-anchor': 'middle', 'font-family': 'Georgia, serif', fill: g.t % 100 === 0 ? '#D2281A' : '#8f8372', opacity: 0 }) }));
+  subs.forEach(s => { s.tx.textContent = s.g.t; });
+  const bands = groups.map(g => mk('rect', { x: xs[g.a] - 22, y: 20, width: xs[g.b] - xs[g.a] + 44, height: 400, rx: 12, fill: 'none', stroke: '#A8401F', 'stroke-width': 3, 'stroke-dasharray': '8 8', opacity: 0 }));
+  const cap = document.getElementById('capM'), bx = [1, 2, 3].map(k => document.getElementById('bx' + k));
+  return function render(t){
+    const reveal = clamp(t / 3.5), p1 = clamp((t - 4) / 0.6) * (1 - clamp((t - 8.3) / 0.4)), p2 = clamp((t - 8.5) / 0.6) * (1 - clamp((t - 12.8) / 0.4)), p3 = clamp((t - 13) / 0.6);
+    for (let i = 0; i < n; i++) { const f = clamp((reveal * (n + 6) - i) / 6), y2 = 44 + len(M.v[i]) * f, e = els[i];
+      e.edge.setAttribute('y2', y2); e.cord.setAttribute('y2', y2); e.glow.setAttribute('y2', y2); e.glow.setAttribute('opacity', rep[i] ? p1 : 0); if (e.mix) e.mix.setAttribute('y2', y2);
+      e.txt.textContent = f < 1 ? '' : M.v[i]; e.txt.setAttribute('x', xs[i]); e.txt.setAttribute('y', y2 + 30); }
+    subs.forEach(s => { s.br.setAttribute('opacity', p2); s.tx.setAttribute('opacity', p2); });
+    bands.forEach(b => b.setAttribute('opacity', p3));
+    cap.textContent = t < 4 ? 'El modelo de Huánuco: los servicios que los chupaychu daban al Inca, cuerda por cuerda.'
+      : t < 8.5 ? 'Rasgo 1: valores repetidos dentro del grupo. El modelo tiene 9; barajado, 3,2.'
+      : t < 13 ? 'Rasgo 2: subtotales redondos que ninguna cuerda anota. Tiene 3; barajado, 0,6.'
+      : 'Rasgo 3: el color se mantiene dentro del grupo y cambia entre grupos. 18 frente a 9,8.';
+    bx[0].style.opacity = t >= 4 ? 1 : 0; bx[1].style.opacity = t >= 8.5 ? 1 : 0; bx[2].style.opacity = t >= 13 ? 1 : 0; };
+}
+
+const rM = model(__MODEL__);
+const rA = khipu(D[0], 'A', 20261128, { reveal: 4.5, hl: 9.5, slow: 15.5, nslow: 3, fast: 23.5, capHl: 'Aquí medimos sumas: {n} cuerdas valen exactamente la suma de sus vecinas.', capEnd: 'Por azar saldrían {m}. Barajados que llegan a {n}: {g} de 999. Estas cuentas son intencionales.' });
+
 
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-const pA = { t: 0 }, pB = { t: 0 };
-tl.to(pA, { t: 29, duration: 29, ease: 'none', onUpdate: () => rA(pA.t) }, 6);
-tl.to(pB, { t: 18, duration: 18, ease: 'none', onUpdate: () => rB(pB.t) }, 35);
-[['#s1', 0], ['#s2', 6], ['#s3', 35], ['#s4', 53], ['#s5', 65], ['#s6', 74]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, t));
+const pA = { t: 0 }, pM = { t: 0 };
+tl.to(pM, { t: 18, duration: 18, ease: 'none', onUpdate: () => rM(pM.t) }, 6);
+tl.to(pA, { t: 29, duration: 29, ease: 'none', onUpdate: () => rA(pA.t) }, 24);
+
+[['#s1', 0], ['#sM', 6], ['#s2', 24], ['#s4', 53], ['#s5', 65], ['#s6', 74]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, t));
 tl.fromTo('#s1 h1', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.3);
 tl.fromTo('#s1 .lead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 1.4);
 tl.fromTo('#s4 .g1', { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power3.out' }, 55);
@@ -192,7 +229,7 @@ tl.fromTo('#blind', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 60.5);
 tl.fromTo('#s6 h1', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 74.3);
 tl.fromTo('#s6 .lead', { opacity: 0 }, { opacity: 1, duration: 0.8 }, 75.3);
 window.__timelines['main'] = tl;
-rA(0); rB(0); tl.seek(0);
+rM(0); rA(0); tl.seek(0);
 </script>
 </body>
 </html>

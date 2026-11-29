@@ -1,4 +1,4 @@
-# Encuadre etnohistórico — Ch'eqaq Yupay: ¿suma o azar?
+# Encuadre etnohistórico — Ch'eqaq Yupay: ¿patrón o azar?
 
 Borrador v2, 27 nov 2026. Lo revisa John Fallas. Las citas sin marca están verificadas en Crossref o en la página del editor. Las que llevan `[verificar]` todavía no se citan.
 

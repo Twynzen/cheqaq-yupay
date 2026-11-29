@@ -1,4 +1,4 @@
-# Ch'eqaq Yupay: ¿suma o azar?
+# Ch'eqaq Yupay: ¿patrón o azar?
 
 Hackatón QUIPU, 27–29 nov 2026. Equipo: Daniel Castiblanco y John Fallas.
 

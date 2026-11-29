@@ -1,4 +1,4 @@
-# RESULTADOS — Ch'eqaq Yupay: ¿suma o azar?
+# RESULTADOS — Ch'eqaq Yupay: ¿patrón o azar?
 
 Sábado 28 nov 2026, madrugada. La confirmación se ejecutó **una sola vez** con el protocolo congelado (`PROTOCOL.md` v1–v7). Aquí solo hay conteos agregados; los archivos por ficha están en `reports/private/`, fuera de git.
 

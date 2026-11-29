@@ -1,4 +1,4 @@
-# Ch'eqaq Yupay: ¿suma o azar?
+# Ch'eqaq Yupay: ¿patrón o azar?
 
 **Equipo:** Daniel Castiblanco (Colombia) y John Fallas (Costa Rica). Hackatón QUIPU, noviembre de 2026.
 
