@@ -7,7 +7,7 @@ Hackatón QUIPU, 27–29 nov 2026. Equipo: Daniel Castiblanco y John Fallas.
 **Pregunta (nivel 3: regularidad frente a coincidencia).** ¿Qué rasgos del modelo de Huánuco aparecen en los quipus arqueológicos más de lo que daría el azar? La literatura reporta «relaciones de suma» en el 71–74 % de los quipus. ¿Cuántas superan lo que produce la misma búsqueda sobre quipus con los valores barajados?
 
 ## Resultado en cinco líneas
-0. **Modelo de Huánuco.** Su estructura (valores repetidos dentro del grupo, subtotales redondos, color ligado a los grupos) supera su propio barajado, y 176 de 425 fichas evaluables del corpus también (BH, q < 0,05). Cinco candidatos tienen los tres componentes: QU0492, QU0333, QU0461, QU0308 y QU0453. El corpus es mucho menos decimal que el modelo (12,5 % frente a 96 %).
+0. **Modelo de Huánuco.** Su estructura (valores repetidos dentro del grupo, subtotales redondos, color ligado a los grupos) supera su propio barajado, y 176 de 425 fichas evaluables del corpus también (BH, q < 0,05). Cinco candidatos tienen los tres componentes: QU0492, QU0333, QU0461, QU0308 y QU0453. El corpus es mucho menos decimal que el modelo (12,5 % frente a 96 %). Tres motivos del modelo (dos parejas, alternancia, cabeza e iguales) aparecen unas tres veces más que por azar; QU0333 (Nazca) reúne los tres rasgos y los tres motivos.
 1. Con cuerdas colgantes de nivel 1, las sumas no superan el azar: 33,5 % de quipus reales con sumas frente a 30,6 % de barajados (confirmación).
 2. La aritmética intencional se concentra en un archivo, **Incahuasi** (Cañete): 56 sumas frente a 7,5 esperadas. Fisher p = 2,9 × 10⁻⁴ en confirmación y 2 × 10⁻⁶ en descubrimiento. El método no usa la procedencia.
 3. En Incahuasi la primera cuerda del grupo es la suma de las demás en 41 grupos de confirmación, frente a 1,7 con un nulo que conserva «el mayor primero». Coincide con la fórmula de Urton y Chu (2019). Casi todos los grupos están en 3 quipus.
@@ -20,7 +20,7 @@ El detalle, con lo que no se sostuvo y lo que corrigió la auditoría adversaria
 |---|---|
 | `RESULTADOS.md` | Modelo de Huánuco (§0), hallazgos confirmados, resultados no concluyentes, candidatos, qué se afirma y qué no |
 | `RESUMEN.md` | Versión para público general |
-| `PROTOCOL.md` | Protocolo v1–v9 (v8 y v9 son post hoc y se declaran); cada versión tiene commit anterior a su ejecución |
+| `PROTOCOL.md` | Protocolo v1–v10 (v8, v9 y v10 son post hoc y se declaran); cada versión tiene commit anterior a su ejecución |
 | `DECISIONES.md` | Cuaderno de decisiones, cada una marcada antes o después de ver datos |
 | `ENCUADRE.md` | Marco etnohistórico y citas verificadas |
 | `AI_USAGE.md` | Declaración de uso de IA |

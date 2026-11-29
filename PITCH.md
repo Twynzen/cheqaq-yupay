@@ -6,7 +6,7 @@ El guion completo, slide por slide y con tiempos, está en las notas del orador 
 1. **Pregunta (20 s).** El modelo de Huánuco es la referencia del reto. ¿Qué rasgos suyos aparecen en los quipus arqueológicos, y cómo sabemos que no es casualidad?
 2. **Método (30 s).** Leímos la firma del modelo: valores repetidos dentro del grupo, subtotales redondos y un patrón de color que cambia con el grupo. Barajamos las cuerdas de cada quipu 999 veces y medimos lo mismo.
 3. **Control (20 s).** El modelo supera su propio barajado en los tres rasgos: 9 frente a 3,2; 3 frente a 0,6; 18 frente a 9,8.
-4. **Resultado (40 s).** 176 de 425 fichas comparten esa estructura por encima del azar. Solo seis quipus tienen los tres rasgos; los cinco primeros son QU0492 (Incahuasi), QU0333 (Nazca), QU0461, QU0308 y QU0453.
+4. **Resultado (40 s).** 176 de 425 fichas comparten esa estructura por encima del azar. Tres motivos del modelo (dos parejas, alternancia, cabeza e iguales) aparecen tres veces más que por azar: 114 frente a 32, 102 frente a 33 y 133 frente a 67. Solo seis quipus tienen los tres rasgos; QU0333, de Nazca, tiene además los tres motivos.
 5. **Contraste (30 s).** Las sumas entre vecinas, que el modelo casi no tiene, no superan el azar (33,5 % frente a 30,6 %), salvo en Incahuasi: 56 frente a 7,5. Dos géneros contables: totales implícitos como en Huánuco y total anotado primero como en Incahuasi.
 6. **Rigor y límites (25 s).** Regla escrita antes de recorrer el corpus, auditoría propia, y un límite claro: el corpus es mucho menos decimal que el modelo (12,5 % frente a 96 %).
 7. **Cierre (15 s).** Un parecido es una estructura compatible, no una traducción; por eso lo medimos contra el azar.

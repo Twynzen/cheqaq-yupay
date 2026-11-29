@@ -33,6 +33,20 @@ El centro del reto es el modelo etnohistórico de Huánuco (QU10001, Alejo Rojas
 - **Lo que es raro.** Los subtotales redondos son pocos: 40 grupos en todo el corpus. Y el corpus no es decimal como el modelo: la mediana de DEC es 12,5 % frente al 96 % del modelo.
 - **Cautela.** REP y COL superan el barajado en cuanto los grupos de un quipu son distintos entre sí. Que 176 fichas pasen dice que comparten la estructura de grupos del modelo, no que sean cuentas de servicios como la de Huánuco.
 
+**Motivos del modelo (PROTOCOL v10, commit `ceb8e69`, 19:07; post hoc).** El modelo es el único registro del reto con texto al lado de cada cuerda. Fijamos tres motivos de cuatro cuerdas seguidas del mismo grupo y los buscamos en el corpus con el mismo barajado. Se reproduce con `scripts/motivos.py`.
+
+| Motivo | En el modelo | Corpus real | Corpus por azar | p |
+|---|---|---|---|---|
+| AABB, dos parejas | 150, 150, 200, 200 (yanaconas y mitmas) | 114 | 32,4 | 0,001 |
+| ABAB, alternancia | 120, 60, 120, 60 (oro, plata, plumas, miel) | 102 | 32,7 | 0,001 |
+| CAB, cabeza e iguales | 240, 40, 40, 40 (pastores y productores) | 133 | 67,2 | 0,001 |
+
+- **Control.** El modelo tiene 1, 1 y 2 ventanas; barajado, 0,08, 0,13 y 0,33. El estadístico conjunto da p = 0,003. Por separado, con tan pocas cuerdas, solo CAB baja de 0,05 (0,08, 0,11 y 0,03).
+- **Fichas.** 114 de 425 tienen algún motivo y 9 tienen los tres. 20 superan su barajado tras BH; 7 de ellas tienen los tres: QU0413 (Lima), QU0333 (Nazca), QU0140 (Nazca), QU0233 y QU0235 (Leymebamba), QU0158 (Ica) y QU0296 (Huaquerones).
+- **Convergencia.** QU0333 (Nazca) es el único quipu con los tres rasgos de la firma y los tres motivos por encima del azar: 2, 4 y 8 ventanas frente a 0,17, 0,15 y 0,25. QU0492 (Incahuasi), el primero del ranking, tiene 4 ventanas AABB frente a 0,01.
+- **Visor.** `scripts/visor_huanuco.py` dibuja el modelo con el servicio de cada cuerda y, debajo, un quipu del corpus con los mismos motivos marcados y barajado en vivo. El HTML contiene valores del corpus y no se publica.
+- **Qué no afirma.** Un motivo compartido es una forma compatible con la del modelo. No dice que esas cuerdas cuenten yanaconas ni pastores. Es un pasaje concreto que un arqueólogo puede cotejar.
+
 **Nivel 2: cinco candidatos según la regla registrada** (tres componentes con p < 0,05; después DEC).
 
 | Quipu | Procedencia | REP real / azar | SUB real / azar | COL real / azar | DEC |
