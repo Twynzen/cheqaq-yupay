@@ -53,6 +53,9 @@ def test_permute_within_blocks():
 def test_huanuco_qu10001_official_model():
     # Modelo oficial: estatal (800+700)+500=2000 ; local (800+580)+500=1880. Control documental.
     p = ROOT / "data/raw/huanuco-QU10001.csv"
+    if not p.exists():
+        import pytest
+        pytest.skip("falta data/raw/huanuco-QU10001.csv (se descarga de la web del reto)")
     rows = [r for r in csv.DictReader(open(p, encoding="utf-8-sig")) if "." not in r["cuerda"]]
     est = sum(int(r["valor"]) for r in rows if r["tramo_comparado"] == "estatal")
     loc = sum(int(r["valor"]) for r in rows if r["tramo_comparado"] == "local")

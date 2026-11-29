@@ -10,6 +10,25 @@ Las dos mitades son independientes: descubrimiento (256 fichas evaluables) y con
 
 El centro del reto es el modelo etnohistórico de Huánuco (QU10001, Alejo Rojas): una cuenta de planificación de 1549 con valores decimales, servicios en parejas de igual valor, subtotales redondos por grupo que no se anotan en una cuerda de total, y colores en series que cambian con el grupo. La regla de parecido se fijó en `PROTOCOL.md` v9 (commit `6ef2225`, 18:52) antes de recorrer el corpus con ella. Es posterior a los análisis de sumas y color, así que es post hoc respecto de v1–v8 y se corrió una sola vez sobre todas las fichas. Se reproduce con `scripts/huanuco.py`.
 
+**Las sumas del modelo, verificadas (`scripts/verificar_modelo.py`).**
+
+| Bloque | Cuerdas | Suma | Total |
+|---|---|---|---|
+| Estatal: albañiles y agricultores | 1–2 | 400 + 400 | 800 |
+| Estatal: yanaconas y mitmas | 3–6 | 150 + 150 + 200 + 200 | 700 |
+| Estatal: soldados y hamaqueros | 25 | 500 | 500 |
+| **Servicios estatales** | | (800 + 700) + 500 | **2.000** |
+| Local: extractores, tejedores y tintoreros | 7–12 | 120 + 60 + 120 + 60 + 400 + 40 | 800 |
+| Local: pastores, productores, cazadores y artesanos | 13–21 | 240 + 40 + 40 + 40 + 60 + 40 + 40 + 40 + 40 | 580 |
+| Local: agricultores y otros servicios | 26 | 500 | 500 |
+| **Servicios locales** | | (800 + 580) + 500 | **1.880** |
+| Fuera de los dos bloques: servicios de tambo | 22–24 | 68 + 40 + 40 | 148 |
+| **Las 26 cuerdas colgantes** | | 2.000 + 1.880 + 148 | **4.028** |
+
+- **Lo que cuadra.** Los dos bloques dan 2.000 y 1.880, como dice la ficha del reto, y ninguna cuerda anota esos totales. Los mineros de oro son 120, que es «tres de cada cien» sobre 4.000 unidades domésticas. Veinticinco de los 26 valores son múltiplos de 10.
+- **Lo que no cuadra o queda abierto.** El bloque local no es simétrico con el estatal (580 frente a 700). Las tres cuerdas de tambo no entran en ningún bloque y una vale 68, el único valor no redondo. Las dos subsidiarias (10 y 20) quedan fuera del resumen. El total es 4.028 y no 4.000. Para la sal, el texto de 1549 da cantidades variables («unas veces sesenta y otras cuarenta e cincuenta») y el modelo anota 40.
+- **Fuentes.** Ficha QU10001 del reto y presentación «Quipu Huánuco» de Alejo Rojas, con las citas de la visita de 1549. No hemos podido cotejar las citas con la edición de Murra (1967).
+
 **Azar.** Se barajan las cuerdas completas de cada ficha (valor y color juntos) con los grupos fijos, 999 veces.
 
 **Control: el modelo supera su propio barajado.**
