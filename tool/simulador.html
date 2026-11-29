@@ -1,0 +1,252 @@
+<meta charset="utf-8">
+<title>Simulador Ch'eqaq Yupay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: una mesa de trabajo. Dos quipus colgados uno sobre otro, cada uno en su tira horizontal; debajo, la tabla que los compara contra el azar. */
+:root {
+  --paper: #F6F0E4; --band: #EBE2D0; --ink: #2A211C; --soft: #5E5148; --line: #CFC4AE;
+  --clay: #A8401F; --ochre: #B8862B; --cord-edge: #2A211C; --main-cord: #6B4A2E;
+  --pair: #1F6FA8; --alt: #7A3FA0; --sum: #D2281A;
+  --display: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --body: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1F1915; --band: #2A221D; --ink: #F1E8D8; --soft: #BDB09C; --line: #4A3F36;
+  --clay: #E0825C; --ochre: #E0AC4A; --cord-edge: #A39480; --main-cord: #B08458;
+  --pair: #6FB3E6; --alt: #C194E0; --sum: #FF6B5C; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #1F1915; --band: #2A221D; --ink: #F1E8D8; --soft: #BDB09C; --line: #4A3F36;
+  --clay: #E0825C; --ochre: #E0AC4A; --cord-edge: #A39480; --main-cord: #B08458;
+  --pair: #6FB3E6; --alt: #C194E0; --sum: #FF6B5C; color-scheme: dark }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.page { max-width: 1240px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 22px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--clay); }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.08; margin: 6px 0 8px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.sub { color: var(--soft); max-width: 68ch; margin: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--soft); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 22px; height: 5px; border-radius: 3px; display: inline-block; }
+.panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.phead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.meta { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.strip { background: var(--band); border-radius: 10px; overflow-x: auto; }
+canvas { display: block; }
+.info { font-size: 13px; color: var(--soft); min-height: 20px; font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+select, button, .filebtn { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 7px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+select { max-width: 100%; }
+button.primary { background: var(--clay); border-color: var(--clay); color: var(--paper); font-weight: 600; }
+button:focus-visible, select:focus-visible, .filebtn:focus-within { outline: 3px solid var(--ochre); outline-offset: 2px; }
+.filebtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.filebtn { position: relative; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+thead th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); font-weight: 600; }
+thead tr.grp th { border-bottom: none; padding-bottom: 0; color: var(--ink); font-size: 13px; letter-spacing: 0; text-transform: none; }
+td.real { font-family: var(--display); font-size: 21px; font-weight: 600; color: var(--clay); }
+td.hit { font-weight: 600; color: var(--ink); } td.miss { color: var(--soft); }
+.sep { border-left: 1px solid var(--line); }
+.note { color: var(--soft); font-size: 13.5px; max-width: 78ch; margin: 0; }
+.note b { color: var(--ink); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; background: var(--band); padding: 1px 5px; border-radius: 4px; }
+.err { color: var(--sum); font-size: 13.5px; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">Hackatón QUIPU 2026 · herramienta de comparación</div>
+    <h1>Simulador Ch'eqaq Yupay</h1>
+    <p class="sub">Dos quipus colgados uno sobre otro, con sus nudos. Arriba, el modelo de Huánuco. Abajo, el que usted elija. La tabla dice cuánto de lo que se ve en cada uno sobrevive cuando se barajan sus cuerdas 999 veces.</p>
+  </header>
+
+  <div class="legend" aria-label="Leyenda">
+    <span><i class="sw" style="background:var(--pair)"></i>dos parejas juntas (a a b b)</span>
+    <span><i class="sw" style="background:var(--alt)"></i>alternancia (a b a b)</span>
+    <span><i class="sw" style="background:var(--sum)"></i>cuerda que suma a sus vecinas</span>
+    <span>Nudos: millares, centenas, decenas y unidades, de arriba abajo</span>
+  </div>
+
+  <section class="panel" aria-labelledby="tA">
+    <div class="phead"><h2 id="tA">Modelo de Huánuco</h2><span class="meta" id="mA"></span></div>
+    <div class="strip"><canvas id="cA" height="340"></canvas></div>
+    <div class="info" id="iA">Pase el cursor por una cuerda para ver qué servicio registra.</div>
+  </section>
+
+  <div class="controls">
+    <select id="sel" aria-label="Quipu de abajo">
+      <option value="shuf">Control: el modelo con las cuerdas barajadas</option>
+      <option value="plan">Ejemplo sintético: cuenta de planificación</option>
+      <option value="ejec">Ejemplo sintético: cuenta de ejecución</option>
+      <option value="csv" hidden>Quipu cargado desde un archivo</option>
+    </select>
+    <label class="filebtn">Cargar un quipu (CSV)<input type="file" id="file" accept=".csv,text/csv"></label>
+    <button id="real">Ver el orden real</button>
+    <button id="one">Barajar una vez</button>
+    <button id="anim" class="primary">Animar 40 barajados</button>
+  </div>
+  <div class="err" id="err" hidden></div>
+
+  <section class="panel" aria-labelledby="tB">
+    <div class="phead"><h2 id="tB"></h2><span class="meta" id="mB"></span></div>
+    <div class="strip"><canvas id="cB" height="340"></canvas></div>
+    <div class="info" id="iB">Pase el cursor por una cuerda para ver su dato.</div>
+  </section>
+
+  <section class="panel" aria-labelledby="tT">
+    <h2 id="tT">Real frente a azar</h2>
+    <div class="tablewrap"><table>
+      <thead>
+        <tr class="grp"><th></th><th colspan="3" id="gA">Modelo de Huánuco</th><th colspan="3" class="sep" id="gB"></th><th class="sep"></th></tr>
+        <tr><th>Rasgo</th><th>Real</th><th>Azar</th><th>p</th><th class="sep">Real</th><th>Azar</th><th>p</th><th class="sep">Barajado en pantalla</th></tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+    <p class="note"><b>Cómo leerla.</b> «Azar» es el promedio de 999 barajados de las cuerdas del propio quipu, con los grupos fijos. «p» es la fracción de barajados que igualan o superan al real: cuanto más pequeña, menos se parece a una casualidad. Los números redondos no cambian al barajar, así que solo describen. Un parecido con el modelo es una estructura compatible, no una traducción.</p>
+    <p class="note"><b>Sus datos.</b> Esta página solo trae el modelo de Huánuco, que es público, y dos ejemplos inventados. Un archivo cargado se lee en su navegador y no sale de su equipo. Formato: una fila por cuerda con las columnas <code>posicion,valor,color,grupo,rgb,rgb2</code>; <code>valor</code> vacío es «sin dato». En el repositorio, <code>scripts/exportar_ficha.py</code> genera ese archivo a partir del corpus.</p>
+  </section>
+</div>
+
+<script>
+const HEX = { W: '#F4F4F4', KB: '#38170C', AB: '#A86540', BL: '#919192', GG: '#575E4E' };
+const MODEL = (() => {
+  const v = [400,400,150,150,200,200,120,60,120,60,400,40,240,40,40,40,60,40,40,40,40,68,40,40,500,500];
+  const cc = ['W','W:KB','KB','KB','W','W','AB','AB','AB','AB','W','W','AB','W','W','W','W','AB','W','W','W','BL','GG','GG','W','W:KB'];
+  const ends = [2,6,12,21,24,25,26], g = v.map((_, i) => ends.findIndex(e => i < e));
+  const s = ['Albañiles','Agricultores','Yanaconas de Huayna Cápac','Yanaconas de Túpac Inca Yupanqui','Mitmas a Chachapoyas','Mitmas a Quito','Mineros de oro','Mineros de plata','Recolectores de plumas','Recolectores de miel','Tejedores','Tintoreros','Guardas de ganado','Guardas de maíz','Guardas de ají','Guardas de sal','Guardas de coca','Cazadores de venados','Zapateros','Carpinteros','Alfareros','Servicios de tambo y otros','Servicios de tambo y otros','Servicios de tambo y otros','Soldados y hamaqueros','Agricultores y otros servicios locales'];
+  return { name: 'Modelo de Huánuco', src: 'visita de 1549, reconstrucción de Alejo Rojas', v, cc, g, s,
+    c: cc.map(x => HEX[x.split(':')[0]]), c2: cc.map(x => x.includes(':') ? HEX[x.split(':')[1]] : '') };
+})();
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const ident = n => Array.from({ length: n }, (_, i) => i);
+function shuffled(n, R) { const o = ident(n); for (let i = n - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; } return o; }
+function reorder(K, o, name, src) { return { name, src, v: o.map(i => K.v[i]), cc: o.map(i => K.cc[i]), c: o.map(i => K.c[i]), c2: o.map(i => K.c2[i]), g: K.g.slice() }; }
+function synthetic(kind) {
+  const R = rng(kind === 'plan' ? 1549 : 1562), v = [], cc = [], g = [], codes = ['AB', 'KB', 'GG', 'BL'];
+  if (kind === 'plan') {
+    const quotas = [40, 60, 120, 150, 200, 240, 400];
+    for (let k = 0; k < 6; k++) { const a = quotas[Math.floor(R() * 7)], b = quotas[Math.floor(R() * 7)], col = k % 2 ? 'W' : codes[k % 4];
+      const shape = k % 3 === 0 ? [a, a, b, b] : k % 3 === 1 ? [a, b, a, b] : [a, a, a, b, b, b];
+      shape.forEach(x => { v.push(x); cc.push(col); g.push(k); }); }
+    v.push(500, 500); cc.push('W', 'W:KB'); g.push(6, 7);
+  } else {
+    for (let k = 0; k < 6; k++) { const m = 4 + Math.floor(R() * 3), parts = Array.from({ length: m }, () => 3 + Math.floor(R() * 95));
+      v.push(parts.reduce((a, b) => a + b, 0)); cc.push('W'); g.push(k);
+      parts.forEach((x, i) => { v.push(x); cc.push(codes[i % 4]); g.push(k); }); }
+  }
+  return { name: kind === 'plan' ? 'Ejemplo sintético: planificación' : 'Ejemplo sintético: ejecución',
+    src: kind === 'plan' ? 'inventado: cuotas redondas en parejas, sin cuerda de total' : 'inventado: la primera cuerda de cada grupo es el total de las demás',
+    v, cc, g, c: cc.map(x => HEX[x.split(':')[0]]), c2: cc.map(x => x.includes(':') ? HEX[x.split(':')[1]] : '') };
+}
+function parseCSV(text, fname) {
+  const rows = text.replace(/^﻿/, '').split(/\r?\n/).filter(r => r.trim()).map(r => r.split(',').map(x => x.trim()));
+  const head = rows.shift().map(x => x.toLowerCase()), col = n => head.indexOf(n);
+  if (col('valor') < 0) throw new Error('Falta la columna «valor». Columnas esperadas: posicion,valor,color,grupo,rgb,rgb2.');
+  if (!rows.length) throw new Error('El archivo no tiene filas de cuerdas.');
+  if (col('posicion') >= 0) rows.sort((a, b) => (+a[col('posicion')] || 0) - (+b[col('posicion')] || 0));
+  const gid = new Map(), hexOk = x => /^#[0-9a-f]{6}$/i.test(x || '') ? x : '';
+  const K = { name: fname.replace(/\.csv$/i, ''), src: 'cargado desde su equipo', v: [], cc: [], g: [], c: [], c2: [] };
+  for (const r of rows) {
+    const raw = r[col('valor')], val = raw === '' || raw === undefined || isNaN(+raw) ? null : Math.round(+raw);
+    const code = col('color') >= 0 ? r[col('color')] || '' : '', gr = col('grupo') >= 0 ? r[col('grupo')] || '' : '0';
+    K.v.push(val); K.cc.push(code); K.g.push(gr === '' ? -1 : (gid.has(gr) ? gid.get(gr) : (gid.set(gr, gid.size), gid.get(gr))));
+    K.c.push(hexOk(r[col('rgb')]) || HEX[code.split(/[:\-%]/)[0]] || ''); K.c2.push(hexOk(r[col('rgb2')]));
+  }
+  return K;
+}
+
+/* Las mismas reglas que scripts/huanuco.py, scripts/motivos.py y src/quipu/relations.py */
+const NAMES = ['Valores repetidos dentro del grupo', 'Subtotales redondos (múltiplos de 100)', 'Color ligado a los grupos', 'Dos parejas juntas (a a b b)', 'Alternancia (a b a b)', 'Cuerdas que suman a sus vecinas'];
+function measure(K, o) {
+  const v = o.map(i => K.v[i]), c = o.map(i => K.cc[i]), g = K.g, n = v.length; let rep = 0, col = 0, sub = 0; const pair = [], alt = [], sum = [];
+  for (let i = 0; i + 1 < n; i++) { if (g[i] < 0 || g[i + 1] < 0) continue;
+    if (g[i] === g[i + 1]) { if (v[i] > 0 && v[i] === v[i + 1]) rep++; if (c[i] && c[i] === c[i + 1]) col++; }
+    else if (c[i] && c[i + 1] && c[i] !== c[i + 1]) col++; }
+  const tot = {}, cnt = {}, bad = {};
+  for (let i = 0; i < n; i++) { if (g[i] < 0) continue; cnt[g[i]] = (cnt[g[i]] || 0) + 1; if (v[i] == null) bad[g[i]] = 1; else tot[g[i]] = (tot[g[i]] || 0) + v[i]; }
+  for (const k in cnt) if (cnt[k] >= 2 && !bad[k] && tot[k] > 0 && tot[k] % 100 === 0) sub++;
+  for (let i = 0; i + 3 < n; i++) { if (g[i] < 0 || g[i] !== g[i + 1] || g[i] !== g[i + 2] || g[i] !== g[i + 3]) continue;
+    const a = v[i], b = v[i + 1], x = v[i + 2], y = v[i + 3]; if (!(a > 0 && b > 0 && x > 0 && y > 0)) continue;
+    if (a === b && x === y && a !== x) pair.push(i); if (a === x && b === y && a !== b) alt.push(i); }
+  for (let i = 0; i < n; i++) { if (v[i] == null) continue; let hit = false;
+    for (const d of [-1, 1]) { let s = 0, nz = 0; for (let L = 1; L <= 12 && !hit; L++) { const j = i + d * L; if (j < 0 || j >= n || v[j] == null) break; s += v[j]; if (v[j] > 0) nz++; if (L >= 2 && nz >= 2 && s === v[i]) hit = true; } }
+    if (hit) sum.push(i); }
+  return { s: [rep, sub, col, pair.length, alt.length, sum.length], pair, alt, sum };
+}
+function stats(K, seed) {
+  const n = K.v.length, R = rng(seed), real = measure(K, ident(n)).s, acc = real.map(() => 0), ge = real.map(() => 0), B = 999;
+  for (let b = 0; b < B; b++) { const m = measure(K, shuffled(n, R)).s; m.forEach((x, i) => { acc[i] += x; if (x >= real[i]) ge[i]++; }); }
+  const known = K.v.filter(x => x > 0);
+  return { real, mean: acc.map(x => x / B), p: ge.map(x => (x + 1) / (B + 1)), dec: known.length ? known.filter(x => x % 10 === 0).length / known.length : null };
+}
+
+/* Dibujo: cuerdas del mismo largo, valor en los nudos (millares, centenas, decenas, unidades). */
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw(cv, K, o) {
+  const n = o.length, step = n > 150 ? 11 : n > 70 ? 16 : n > 36 ? 24 : 40, gap = step * 0.8, xs = []; let x = 26;
+  for (let i = 0; i < n; i++) { if (i && K.g[i] !== K.g[i - 1]) x += gap; xs.push(x); x += step; }
+  const W = Math.max(x + 8, 300), H = 340, dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const ink = css('--ink'), edge = css('--cord-edge'), m = measure(K, o), TOP = 24, END = 286;
+  const sw = step >= 40 ? 7 : step >= 24 ? 5.5 : step >= 16 ? 4 : 3, r = step >= 40 ? 4.2 : step >= 24 ? 3.4 : step >= 16 ? 2.6 : 2;
+  const isSum = new Set(m.sum); g.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const j = o[i], px = xs[i], val = K.v[j];
+    if (isSum.has(i)) { g.strokeStyle = css('--sum'); g.globalAlpha = .55; g.lineWidth = sw + 9; g.beginPath(); g.moveTo(px, TOP); g.lineTo(px, END); g.stroke(); g.globalAlpha = 1; }
+    g.strokeStyle = edge; g.lineWidth = sw + 2; g.beginPath(); g.moveTo(px, TOP); g.lineTo(px, END); g.stroke();
+    g.strokeStyle = K.c[j] || '#9A8F80'; g.lineWidth = sw; if (val == null) g.setLineDash([3, 6]);
+    g.beginPath(); g.moveTo(px, TOP); g.lineTo(px, END); g.stroke(); g.setLineDash([]);
+    if (K.c2[j]) { g.strokeStyle = K.c2[j]; g.lineCap = 'butt'; g.setLineDash([sw * 1.4, sw * 1.6]); g.beginPath(); g.moveTo(px, TOP + 6); g.lineTo(px, END); g.stroke(); g.setLineDash([]); g.lineCap = 'round'; }
+    if (val > 0) { const d = [Math.floor(val / 1000) % 10, Math.floor(val / 100) % 10, Math.floor(val / 10) % 10, val % 10], y0 = [44, 100, 156, 212];
+      g.fillStyle = K.c[j] || '#9A8F80'; g.strokeStyle = edge; g.lineWidth = 1.2;
+      for (let z = 0; z < 4; z++) { const k = d[z]; if (!k) continue;
+        if (z === 3 && k > 1) { const h = k * r * 1.5; g.beginPath(); g.roundRect(px - r * 1.15, y0[z], r * 2.3, h, r); g.fill(); g.stroke();
+          for (let q = 1; q < k; q++) { g.beginPath(); g.moveTo(px - r * 1.1, y0[z] + q * r * 1.5); g.lineTo(px + r * 1.1, y0[z] + q * r * 1.5 - r * .7); g.stroke(); } }
+        else for (let q = 0; q < k; q++) { g.beginPath(); g.arc(px, y0[z] + r + q * r * 1.72, r, 0, 6.2832); g.fill(); g.stroke(); } } }
+    if (val != null && step >= 24) { g.fillStyle = isSum.has(i) ? css('--sum') : ink; g.font = (step >= 40 ? '600 12px ' : '600 10px ') + css('--body'); g.textAlign = 'center'; g.fillText(val, px, 304); }
+  }
+  g.strokeStyle = css('--main-cord'); g.lineWidth = 9; g.beginPath(); g.moveTo(8, TOP); g.lineTo(W - 8, TOP); g.stroke();
+  const br = (list, colr, y) => { g.strokeStyle = colr; g.lineWidth = 3.5; g.lineCap = 'butt'; list.forEach(i => { g.beginPath(); g.moveTo(xs[i] - 5, y - 7); g.lineTo(xs[i] - 5, y); g.lineTo(xs[i + 3] + 5, y); g.lineTo(xs[i + 3] + 5, y - 7); g.stroke(); }); g.lineCap = 'round'; };
+  br(m.pair, css('--pair'), 320); br(m.alt, css('--alt'), 332);
+  cv._xs = xs; cv._o = o; cv._K = K; return m;
+}
+function hover(cv, info) {
+  cv.addEventListener('mousemove', e => { const xs = cv._xs; if (!xs) return; const px = e.offsetX; let b = 0;
+    for (let i = 1; i < xs.length; i++) if (Math.abs(xs[i] - px) < Math.abs(xs[b] - px)) b = i;
+    const K = cv._K, j = cv._o[b], val = K.v[j];
+    info.textContent = `Puesto ${b + 1}` + (K.s ? ` · ${K.s[j]}` : '') + ` · valor ${val == null ? 'sin dato' : val} · color ${K.cc[j] || 'sin dato'} · grupo ${K.g[b] < 0 ? 'sin resolver' : K.g[b] + 1}`; });
+}
+
+const $ = id => document.getElementById(id), fmt = x => x.toFixed(1).replace('.', ','), fp = p => p < 0.0015 ? '0,001' : p.toFixed(3).replace('.', ',');
+const SA = stats(MODEL, 20261128); let KB, SB, timer = null, R = rng(7);
+function meta(K, S) { const groups = new Set(K.g.filter(x => x >= 0)).size; return `${K.src} · ${K.v.length} cuerdas · ${groups} grupos · números redondos: ${S.dec == null ? 'sin dato' : Math.round(S.dec * 100) + ' %'}`; }
+function table(now) {
+  $('tb').innerHTML = NAMES.map((nm, i) => { const cell = S => `<td class="real">${S.real[i]}</td><td>${fmt(S.mean[i])}</td><td class="${S.p[i] < 0.05 ? 'hit' : 'miss'}">${fp(S.p[i])}</td>`;
+    return `<tr><td>${nm}</td>${cell(SA)}${cell(SB).replace('<td class="real">', '<td class="real sep">')}<td class="sep">${now ? now.s[i] : '–'}</td></tr>`; }).join('') +
+    `<tr><td>Números redondos (múltiplos de 10)</td><td class="real">${Math.round(SA.dec * 100)} %</td><td colspan="2" class="miss">no cambia al barajar</td><td class="real sep">${SB.dec == null ? '–' : Math.round(SB.dec * 100) + ' %'}</td><td colspan="2" class="miss">no cambia al barajar</td><td class="sep">–</td></tr>`;
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function showReal() { stop(); draw($('cB'), KB, ident(KB.v.length)); table(null); }
+function once() { table(draw($('cB'), KB, shuffled(KB.v.length, R))); }
+function load(K) { stop(); KB = K; SB = stats(K, 20261129); $('tB').textContent = K.name; $('gB').textContent = K.name; $('mB').textContent = meta(K, SB); showReal(); }
+function pick(kind) { if (kind === 'shuf') load(reorder(MODEL, shuffled(MODEL.v.length, rng(1880)), 'Control: el modelo barajado', 'las mismas 26 cuerdas en otro orden')); else if (kind !== 'csv') load(synthetic(kind)); }
+function redraw() { draw($('cA'), MODEL, ident(MODEL.v.length)); if (KB) { if (!timer) draw($('cB'), KB, $('cB')._o || ident(KB.v.length)); } }
+
+$('mA').textContent = meta(MODEL, SA); draw($('cA'), MODEL, ident(MODEL.v.length)); hover($('cA'), $('iA')); hover($('cB'), $('iB'));
+$('sel').onchange = e => { $('err').hidden = true; pick(e.target.value); };
+$('real').onclick = showReal; $('one').onclick = () => { stop(); once(); };
+$('anim').onclick = () => { stop(); let k = 0; const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) { once(); return; } timer = setInterval(() => { if (k++ >= 40) { showReal(); return; } once(); }, 110); };
+$('file').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+  rd.onload = () => { try { const K = parseCSV(String(rd.result), f.name); $('err').hidden = true; const o = $('sel').querySelector('[value=csv]'); o.hidden = false; o.textContent = 'Archivo: ' + K.name; $('sel').value = 'csv'; load(K); }
+    catch (x) { $('err').textContent = x.message; $('err').hidden = false; } };
+  rd.onerror = () => { $('err').textContent = 'No se pudo leer el archivo. Compruebe que es un CSV de texto.'; $('err').hidden = false; };
+  rd.readAsText(f); };
+pick('plan'); $('sel').value = 'plan';
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+</script>

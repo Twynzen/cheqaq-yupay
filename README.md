@@ -26,6 +26,12 @@ El detalle, con lo que no se sostuvo y lo que corrigió la auditoría adversaria
 | `AI_USAGE.md` | Declaración de uso de IA |
 | `ESTADO.md` | Estado del trabajo y resultados de descubrimiento |
 
+## Simulador
+`tool/simulador.html` es una página autónoma: se abre con doble clic, sin servidor. Dibuja el modelo de Huánuco con sus nudos y, debajo, otro quipu para compararlo: un control barajado, dos ejemplos sintéticos o un quipu cargado desde un CSV. La tabla da cada rasgo real frente a 999 barajados, con las mismas reglas que `scripts/huanuco.py` y `scripts/motivos.py`.
+
+- La página solo incluye el modelo, que es público, y datos inventados. No incluye el corpus.
+- Para ver un quipu del corpus: `python -I scripts/exportar_ficha.py data/extracted/sqlite/quipus_hackathon.sqlite QU0333` escribe `reports/private/fichas/QU0333.csv` (fuera de git); después, «Cargar un quipu (CSV)» en la página. El archivo se lee en el navegador y no sale del equipo.
+
 ## Uso del corpus
 - **Versión:** corpus oficial de la hackatón, versión 2026-11-22 (derivado del Open Khipu Repository 2.1.0), en SQLite.
 - **Campos usados:** de la vista `reto_color_valor_posicion`: `codigo_qu`, `codigo_kh`, `posicion`, `cuerda_uid`, `valor`, `estado_valor`, `color`, `estado_color`, `grupo_uid` y `grupo_particion`. De `quipus`: `procedencia`, solo para resumir resultados por sitio, nunca dentro de las pruebas. De `catalogo_colores`: `r`, `g`, `b`, solo para dibujar la demo.
