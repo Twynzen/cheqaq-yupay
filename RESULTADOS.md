@@ -41,6 +41,8 @@ El centro del reto es el modelo etnohistórico de Huánuco (QU10001, Alejo Rojas
 | ABAB, alternancia | 120, 60, 120, 60 (oro, plata, plumas, miel) | 102 | 32,7 | 0,001 |
 | CAB, cabeza e iguales | 240, 40, 40, 40 (pastores y productores) | 133 | 67,2 | 0,001 |
 
+**Aviso: la auditoría posterior rebaja esta tabla.** El exceso es por ventanas y se concentra en pocos quipus; ver «Control estricto» y «Auditoría independiente» más abajo.
+
 - **Control.** El modelo tiene 1, 1 y 2 ventanas; barajado, 0,08, 0,13 y 0,33. El estadístico conjunto da p = 0,003. Por separado, con tan pocas cuerdas, solo CAB baja de 0,05 (0,08, 0,11 y 0,03).
 - **Fichas.** 114 de 425 tienen algún motivo y 9 tienen los tres. 20 superan su barajado tras BH; 7 de ellas tienen los tres: QU0413 (Lima), QU0333 (Nazca), QU0140 (Nazca), QU0233 y QU0235 (Leymebamba), QU0158 (Ica) y QU0296 (Huaquerones).
 - **Convergencia.** QU0333 (Nazca) es el único quipu con los tres rasgos de la firma y los tres motivos por encima del azar: 2, 4 y 8 ventanas frente a 0,17, 0,15 y 0,25. Aun así no se alinea cuerda a cuerda con el modelo (ver la línea Lectura, más abajo). QU0492 (Incahuasi), el primero del ranking, tiene 4 ventanas AABB frente a 0,01.
@@ -57,9 +59,14 @@ El centro del reto es el modelo etnohistórico de Huánuco (QU10001, Alejo Rojas
 | A b b b, cabeza al inicio | 133 | 67,0 | 100,6 | 0,001 |
 | b b b A, cabeza al final (señuelo) | 137 | 66,7 | 100,5 | 0,001 |
 
-- **Lo que queda.** Con dos parejas de valores hay tres órdenes posibles, igual de probables por azar. Los quipus prefieren las parejas juntas o alternadas y evitan el espejo, como el modelo. La ventaja real es de 1,5 a 1,7 veces, no de tres.
-- **Lo que cae.** «Cabeza e iguales» no es específico: la cabeza al final aparece tanto como al inicio.
-- Pendiente de auditoría independiente (`lab/auditoria_motivos.md`).
+- **Auditoría independiente (`lab/auditoria_motivos.md`, `scripts/lab_auditoria_motivos.py`).** Reprodujo los conteos con código propio y comprobó que el barajado dentro del grupo es correcto. Después tumbó la lectura general:
+  - **El exceso está concentrado en pocos quipus.** QU0413 (Huaca Pérez, Lima) aporta 35 de las 114 parejas juntas. QU0107 (Pachacamac) y QU0138 (Ica) aportan 39 de las 102 alternancias.
+  - **Contado por quipu no hay exceso claro.** Parejas juntas: 48 fichas frente a 42,7 por azar (p = 0,16). Alternancia: 43 frente a 39,2 (p = 0,25). Sin las tres fichas mayores, la alternancia queda en 57 frente a 51,5 (p = 0,27).
+  - **El espejo no se «evita».** ABBA entró como señuelo; su déficit es débil (p = 0,023 a una cola, no pasa la corrección por seis motivos) y desaparece con otro azar. El 92 % de las fichas no tiene ningún espejo, y por azar tampoco lo tendría.
+  - **No se explica por orden ni por color.** Solo 15 de las 114 parejas juntas están en tramos ordenados y solo 13 de las 102 alternancias tienen colores alternos.
+  - **Los señuelos ganan tanto como los motivos del modelo** (cabeza al final ×1,37; cuatro iguales ×1,35).
+- **Lo que queda.** Por ventanas, las parejas juntas y alternadas superan al espejo (asimetría p = 0,001), pero es un rasgo de unos pocos quipus y no una regla del corpus. Los motivos sirven para señalar pasajes concretos en quipus concretos (QU0413, QU0107, QU0138, QU0333), no para decir que el corpus comparte la gramática del modelo.
+- **Lo que cae.** «Los motivos del modelo aparecen tres veces más que por azar» como afirmación general, y «cabeza e iguales» como motivo específico.
 
 **Seis intentos de pasar del parecido a la lectura (noche del sábado 28; carpeta `lab/`).** Cada línea escribió su regla antes de correrla sobre el corpus. Todas son exploratorias y post hoc.
 
