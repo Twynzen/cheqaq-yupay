@@ -43,9 +43,36 @@ El centro del reto es el modelo etnohistórico de Huánuco (QU10001, Alejo Rojas
 
 - **Control.** El modelo tiene 1, 1 y 2 ventanas; barajado, 0,08, 0,13 y 0,33. El estadístico conjunto da p = 0,003. Por separado, con tan pocas cuerdas, solo CAB baja de 0,05 (0,08, 0,11 y 0,03).
 - **Fichas.** 114 de 425 tienen algún motivo y 9 tienen los tres. 20 superan su barajado tras BH; 7 de ellas tienen los tres: QU0413 (Lima), QU0333 (Nazca), QU0140 (Nazca), QU0233 y QU0235 (Leymebamba), QU0158 (Ica) y QU0296 (Huaquerones).
-- **Convergencia.** QU0333 (Nazca) es el único quipu con los tres rasgos de la firma y los tres motivos por encima del azar: 2, 4 y 8 ventanas frente a 0,17, 0,15 y 0,25. QU0492 (Incahuasi), el primero del ranking, tiene 4 ventanas AABB frente a 0,01.
+- **Convergencia.** QU0333 (Nazca) es el único quipu con los tres rasgos de la firma y los tres motivos por encima del azar: 2, 4 y 8 ventanas frente a 0,17, 0,15 y 0,25. Aun así no se alinea cuerda a cuerda con el modelo (ver la línea Lectura, más abajo). QU0492 (Incahuasi), el primero del ranking, tiene 4 ventanas AABB frente a 0,01.
 - **Visor.** `scripts/visor_huanuco.py` dibuja el modelo con el servicio de cada cuerda y, debajo, un quipu del corpus con los mismos motivos marcados y barajado en vivo. El HTML contiene valores del corpus y no se publica.
 - **Qué no afirma.** Un motivo compartido es una forma compatible con la del modelo. No dice que esas cuerdas cuenten yanaconas ni pastores. Es un pasaje concreto que un arqueólogo puede cotejar.
+
+**Control estricto de los motivos (posterior a v10; `scripts/lab_motivos_control.py`).** La ventaja de «unas tres veces» es contra el barajado de toda la ficha, que es una vara baja. Barajando solo dentro de cada grupo:
+
+| Arreglo de cuatro cuerdas | Corpus real | Azar (toda la ficha) | Azar (dentro del grupo) | p (dentro del grupo) |
+|---|---|---|---|---|
+| AABB, dos parejas juntas | 114 | 32,5 | 65,7 | 0,001 |
+| ABAB, alternancia | 102 | 32,2 | 66,0 | 0,001 |
+| ABBA, espejo (señuelo: no está en el modelo) | 51 | 32,2 | 65,8 | 0,99 |
+| A b b b, cabeza al inicio | 133 | 67,0 | 100,6 | 0,001 |
+| b b b A, cabeza al final (señuelo) | 137 | 66,7 | 100,5 | 0,001 |
+
+- **Lo que queda.** Con dos parejas de valores hay tres órdenes posibles, igual de probables por azar. Los quipus prefieren las parejas juntas o alternadas y evitan el espejo, como el modelo. La ventaja real es de 1,5 a 1,7 veces, no de tres.
+- **Lo que cae.** «Cabeza e iguales» no es específico: la cabeza al final aparece tanto como al inicio.
+- Pendiente de auditoría independiente (`lab/auditoria_motivos.md`).
+
+**Seis intentos de pasar del parecido a la lectura (noche del sábado 28; carpeta `lab/`).** Cada línea escribió su regla antes de correrla sobre el corpus. Todas son exploratorias y post hoc.
+
+| Línea | Qué se probó | Resultado |
+|---|---|---|
+| Lectura (`lab/lectura.md`) | Alinear cada ficha con el modelo, cuerda a cuerda; orden de los motivos; totales ocultos | **Negativo.** QU0333 no alinea (p = 0,335). Los motivos no siguen el orden del modelo (p = 0,87). Los totales ocultos se explican por magnitud. Mejor alineamiento: QU0164 (Ica), pero es de silueta y no de gramática |
+| Dualidad (`lab/dualidad.md`) | Dos mitades paralelas, parejas con contraste de color | **Negativo.** Las mitades son menos paralelas que al azar (p = 0,999). Positivo menor: en 45 quipus los grupos vecinos coinciden cuerda a cuerda por posición (1.266 frente a 662), formato de tabla |
+| Cuotas (`lab/cuotas.md`) | Unidad común, razones simples, base y tasas | **Mixto.** 40 de 373 fichas comparten una unidad común, casi siempre 10 (65 con p < 0,05 frente a 18,7 esperadas). No aparece la base interna (p = 0,15) ni 2:1 como firma. Los candidatos estructurales no están entre las fichas de números redondos; solo coincide QU0434 |
+| Color como léxico (`lab/color_lexico.md`) | ¿El color predice el valor? ¿Se comparte entre quipus del sitio? | **Indicio.** Descontando grupo y puesto, el color informa del valor en 32 de 311 fichas (65 con p < 0,05 frente a 15,6). Convención compartida débil, solo en Pachacamac. El modelo no muestra este efecto |
+| Géneros (`lab/generos.md`) | Tipología de 403 fichas | **Descriptivo.** 42 tipo Huánuco, 118 con escalas por grupo, 154 solo color, 89 sin estructura. Los géneros son cortes de un continuo. «Color sin número»: 95 fichas, no distinguible de la independencia (p = 0,06) |
+
+- **Conclusión.** El parecido de los quipus arqueológicos con el modelo de Huánuco es de ladrillos (parejas, alternancias, grupos coherentes, color ligado a los grupos, números redondos en una minoría) y no de frase: ningún quipu del corpus reproduce la secuencia del modelo. No hay lectura cuerda a cuerda que proponer con cuerdas de nivel 1.
+- Casi ningún quipu tiene a la vez la estructura y los números del modelo. Es la distancia medida entre «se parece» y «es del mismo género».
 
 **Nivel 2: cinco candidatos según la regla registrada** (tres componentes con p < 0,05; después DEC).
 
