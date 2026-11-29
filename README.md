@@ -12,7 +12,9 @@ Una herramienta para medir si un patrón en un quipu es una regularidad o una co
 
 ## Empezar en un minuto
 
-Abra `tool/simulador.html` con doble clic. No necesita instalar nada ni tener el corpus.
+**En línea:** https://twynzen.github.io/cheqaq-yupay/
+
+O abra `tool/simulador.html` con doble clic. No necesita instalar nada ni tener el corpus.
 
 - Dibuja el modelo de Huánuco con sus nudos, el subtotal de cada grupo y el servicio que registra cada cuerda.
 - Lo compara con otro quipu: un control barajado, dos ejemplos sintéticos o un archivo que usted cargue.
