@@ -80,6 +80,7 @@ Las salidas van a `reports/private/`, fuera de git.
 |---|---|
 | `tool/simulador.html` | El simulador, autónomo |
 | `RESULTADOS.md` | Resultados, lo que no se sostuvo y lo que corrigieron las auditorías |
+| `JUSTIFICACION.md` | Por qué se eligió cada cosa (incluido el 999), con la evidencia y lo que no pudimos justificar |
 | `RESUMEN.md` | Explicación para público general |
 | `PROTOCOL.md` | Protocolo v1–v10. Cada regla tiene un commit anterior a su ejecución; v8, v9 y v10 son posteriores a ver datos y se declaran |
 | `lab/` | Cinco líneas exploratorias hacia la lectura, cada una con su regla previa, y la auditoría de los motivos |
