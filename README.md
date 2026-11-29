@@ -29,6 +29,9 @@ El detalle, con lo que no se sostuvo y lo que corrigió la auditoría adversaria
 ## Simulador
 `tool/simulador.html` es una página autónoma: se abre con doble clic, sin servidor. Dibuja el modelo de Huánuco con sus nudos y, debajo, otro quipu para compararlo: un control barajado, dos ejemplos sintéticos o un quipu cargado desde un CSV. La tabla da cada rasgo real frente a 999 barajados, con las mismas reglas que `scripts/huanuco.py` y `scripts/motivos.py`.
 
+- Se puede cargar un quipu en cada uno de los dos lugares, así que también compara dos quipus entre sí o una transcripción con un quipu.
+- Hay dos barajados: de todo el quipu (el de `PROTOCOL.md` v9 y v10) y solo dentro de cada grupo, que es más estricto. Con el estricto, los valores repetidos del propio modelo dejan de superar el azar (9 frente a 8,0); la página lo muestra tal cual.
+- La página define cada rasgo y dice qué no mide: subsidiarias, tipo de nudo y torsión.
 - La página solo incluye el modelo, que es público, y datos inventados. No incluye el corpus.
 - Para ver un quipu del corpus: `python -I scripts/exportar_ficha.py data/extracted/sqlite/quipus_hackathon.sqlite QU0333` escribe `reports/private/fichas/QU0333.csv` (fuera de git); después, «Cargar un quipu (CSV)» en la página. El archivo se lee en el navegador y no sale del equipo.
 

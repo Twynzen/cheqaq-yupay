@@ -54,13 +54,17 @@ td.hit { font-weight: 600; color: var(--ink); } td.miss { color: var(--soft); }
 .note b { color: var(--ink); }
 code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; background: var(--band); padding: 1px 5px; border-radius: 4px; }
 .err { color: var(--sum); font-size: 13.5px; }
+.lab { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); min-width: 52px; }
+dl.defs { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 10px 24px; margin: 0; max-width: 980px; font-size: 14px; }
+dl.defs dt { font-weight: 600; } dl.defs dd { margin: 0; color: var(--soft); }
+@media (max-width: 640px) { dl.defs { grid-template-columns: 1fr; gap: 2px 0; } dl.defs dd { margin-bottom: 10px; } }
 </style>
 
 <div class="page">
   <header>
     <div class="eyebrow">Hackatón QUIPU 2026 · herramienta de comparación</div>
     <h1>Simulador Ch'eqaq Yupay</h1>
-    <p class="sub">Dos quipus colgados uno sobre otro, con sus nudos. Arriba, el modelo de Huánuco. Abajo, el que usted elija. La tabla dice cuánto de lo que se ve en cada uno sobrevive cuando se barajan sus cuerdas 999 veces.</p>
+    <p class="sub">Dos quipus colgados uno sobre otro, con sus nudos. Empieza con el modelo de Huánuco arriba; puede cargar cualquier quipu, o una transcripción, en los dos lugares. La tabla dice cuánto de lo que se ve en cada uno sobrevive cuando se barajan sus cuerdas 999 veces.</p>
   </header>
 
   <div class="legend" aria-label="Leyenda">
@@ -70,13 +74,23 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; backgr
     <span>Nudos: millares, centenas, decenas y unidades, de arriba abajo</span>
   </div>
 
+  <div class="controls">
+    <span class="lab">Arriba</span>
+    <select id="selA" aria-label="Quipu de arriba">
+      <option value="model">Modelo de Huánuco</option>
+      <option value="csv" hidden>Quipu cargado desde un archivo</option>
+    </select>
+    <label class="filebtn">Cargar un quipu (CSV)<input type="file" id="fileA" accept=".csv,text/csv"></label>
+  </div>
+
   <section class="panel" aria-labelledby="tA">
-    <div class="phead"><h2 id="tA">Modelo de Huánuco</h2><span class="meta" id="mA"></span></div>
+    <div class="phead"><h2 id="tA"></h2><span class="meta" id="mA"></span></div>
     <div class="strip"><canvas id="cA" height="340"></canvas></div>
     <div class="info" id="iA">Pase el cursor por una cuerda para ver qué servicio registra.</div>
   </section>
 
   <div class="controls">
+    <span class="lab">Abajo</span>
     <select id="sel" aria-label="Quipu de abajo">
       <option value="shuf">Control: el modelo con las cuerdas barajadas</option>
       <option value="plan">Ejemplo sintético: cuenta de planificación</option>
@@ -87,6 +101,14 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; backgr
     <button id="real">Ver el orden real</button>
     <button id="one">Barajar una vez</button>
     <button id="anim" class="primary">Animar 40 barajados</button>
+  </div>
+  <div class="controls">
+    <span class="lab">Azar</span>
+    <select id="nulo" aria-label="Tipo de barajado">
+      <option value="ficha">Barajar las cuerdas de todo el quipu</option>
+      <option value="grupo">Barajar solo dentro de cada grupo (más estricto)</option>
+    </select>
+    <span class="meta" id="nuloNote"></span>
   </div>
   <div class="err" id="err" hidden></div>
 
@@ -100,13 +122,27 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; backgr
     <h2 id="tT">Real frente a azar</h2>
     <div class="tablewrap"><table>
       <thead>
-        <tr class="grp"><th></th><th colspan="3" id="gA">Modelo de Huánuco</th><th colspan="3" class="sep" id="gB"></th><th class="sep"></th></tr>
+        <tr class="grp"><th></th><th colspan="3" id="gA"></th><th colspan="3" class="sep" id="gB"></th><th class="sep"></th></tr>
         <tr><th>Rasgo</th><th>Real</th><th>Azar</th><th>p</th><th class="sep">Real</th><th>Azar</th><th>p</th><th class="sep">Barajado en pantalla</th></tr>
       </thead>
       <tbody id="tb"></tbody>
     </table></div>
-    <p class="note"><b>Cómo leerla.</b> «Azar» es el promedio de 999 barajados de las cuerdas del propio quipu, con los grupos fijos. «p» es la fracción de barajados que igualan o superan al real: cuanto más pequeña, menos se parece a una casualidad. Los números redondos no cambian al barajar, así que solo describen. Un parecido con el modelo es una estructura compatible, no una traducción.</p>
-    <p class="note"><b>Sus datos.</b> Esta página solo trae el modelo de Huánuco, que es público, y dos ejemplos inventados. Un archivo cargado se lee en su navegador y no sale de su equipo. Formato: una fila por cuerda con las columnas <code>posicion,valor,color,grupo,rgb,rgb2</code>; <code>valor</code> vacío es «sin dato». En el repositorio, <code>scripts/exportar_ficha.py</code> genera ese archivo a partir del corpus.</p>
+    <p class="note"><b>Cómo leerla.</b> «Azar» es el promedio de 999 barajados del propio quipu. «p» es la fracción de barajados que igualan o superan al real, calculada como (k + 1) / 1.000: cuanto más pequeña, menos se parece a una casualidad. Cuando un rasgo no puede cambiar con el barajado elegido, la tabla lo dice en lugar de dar un p.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="tD">
+    <h2 id="tD">Qué mide cada rasgo</h2>
+    <dl class="defs">
+      <dt>Valores repetidos dentro del grupo</dt><dd>Pares de cuerdas vecinas del mismo grupo con el mismo valor, conocido y mayor que cero.</dd>
+      <dt>Subtotales redondos</dt><dd>Grupos de dos o más cuerdas, todas con valor conocido, cuyo total es múltiplo de 100. Barajar dentro del grupo no cambia el total, así que solo se prueba con el barajado de todo el quipu.</dd>
+      <dt>Color ligado a los grupos</dt><dd>Pares vecinos del mismo grupo con el mismo código de color, más pares vecinos de grupos distintos con código distinto. Se compara el código tal cual; no se asigna significado a ningún color.</dd>
+      <dt>Dos parejas juntas y alternancia</dt><dd>Ventanas de cuatro cuerdas seguidas del mismo grupo con dos valores distintos, cada uno dos veces: a a b b o a b a b. Las ventanas se solapan, así que una racha larga cuenta varias veces.</dd>
+      <dt>Cuerdas que suman a sus vecinas</dt><dd>Cuerdas cuyo valor es exactamente la suma de entre 2 y 12 cuerdas seguidas a un mismo lado, con al menos dos sumandos distintos de cero.</dd>
+      <dt>Números redondos</dt><dd>Porcentaje de valores mayores que cero que son múltiplos de 10. No depende del orden. Un cero en las unidades también puede ser un nudo que no se conservó.</dd>
+      <dt>Los dos barajados</dt><dd>Barajar todo el quipu mueve cada cuerda, con su valor y su color, a cualquier posición; los grupos quedan fijos en su sitio. Es una vara baja: basta con que los grupos sean distintos entre sí para superarla. Barajar dentro de cada grupo solo cambia el orden interno y es más exigente.</dd>
+      <dt>Lo que no dice</dt><dd>Un rasgo por encima del azar es una regularidad en el orden de las cuerdas. No dice qué se contaba. Un parecido con el modelo es una estructura compatible, no una traducción. Solo se usan valor, posición y color de las cuerdas colgantes: quedan fuera subsidiarias, tipo de nudo y torsión.</dd>
+      <dt>Sus datos</dt><dd>La página solo trae el modelo de Huánuco, que es público, y dos ejemplos inventados. Un archivo cargado se lee en su navegador y no sale de su equipo. Formato: una fila por cuerda con las columnas <code>posicion,valor,color,grupo,rgb,rgb2</code>; solo <code>valor</code> es obligatoria y vacía significa «sin dato». En el repositorio, <code>scripts/exportar_ficha.py</code> genera ese archivo a partir del corpus del reto.</dd>
+    </dl>
   </section>
 </div>
 
@@ -176,11 +212,14 @@ function measure(K, o) {
     if (hit) sum.push(i); }
   return { s: [rep, sub, col, pair.length, alt.length, sum.length], pair, alt, sum };
 }
-function stats(K, seed) {
-  const n = K.v.length, R = rng(seed), real = measure(K, ident(n)).s, acc = real.map(() => 0), ge = real.map(() => 0), B = 999;
-  for (let b = 0; b < B; b++) { const m = measure(K, shuffled(n, R)).s; m.forEach((x, i) => { acc[i] += x; if (x >= real[i]) ge[i]++; }); }
+function within(K, R) { const by = new Map(); K.g.forEach((x, i) => { if (x >= 0) { if (!by.has(x)) by.set(x, []); by.get(x).push(i); } });
+  const o = ident(K.v.length); for (const ix of by.values()) { const sh = shuffled(ix.length, R); ix.forEach((pos, k) => { o[pos] = ix[sh[k]]; }); } return o; }
+function order(K, R, mode) { return mode === 'grupo' ? within(K, R) : shuffled(K.v.length, R); }
+function stats(K, seed, mode) {
+  const n = K.v.length, R = rng(seed), real = measure(K, ident(n)).s, acc = real.map(() => 0), ge = real.map(() => 0), moved = real.map(() => false), B = 999;
+  for (let b = 0; b < B; b++) { const m = measure(K, order(K, R, mode)).s; m.forEach((x, i) => { acc[i] += x; if (x >= real[i]) ge[i]++; if (x !== real[i]) moved[i] = true; }); }
   const known = K.v.filter(x => x > 0);
-  return { real, mean: acc.map(x => x / B), p: ge.map(x => (x + 1) / (B + 1)), dec: known.length ? known.filter(x => x % 10 === 0).length / known.length : null };
+  return { real, mean: acc.map(x => x / B), p: ge.map(x => (x + 1) / (B + 1)), moved, dec: known.length ? known.filter(x => x % 10 === 0).length / known.length : null };
 }
 
 /* Dibujo: cuerdas del mismo largo, valor en los nudos (millares, centenas, decenas, unidades). */
@@ -221,31 +260,39 @@ function hover(cv, info) {
 }
 
 const $ = id => document.getElementById(id), fmt = x => x.toFixed(1).replace('.', ','), fp = p => p < 0.0015 ? '0,001' : p.toFixed(3).replace('.', ',');
-const SA = stats(MODEL, 20261128); let KB, SB, timer = null, R = rng(7);
+let KA = MODEL, SA, KB, SB, timer = null, R = rng(7);
+const mode = () => $('nulo').value;
 function meta(K, S) { const groups = new Set(K.g.filter(x => x >= 0)).size; return `${K.src} · ${K.v.length} cuerdas · ${groups} grupos · números redondos: ${S.dec == null ? 'sin dato' : Math.round(S.dec * 100) + ' %'}`; }
 function table(now) {
-  $('tb').innerHTML = NAMES.map((nm, i) => { const cell = S => `<td class="real">${S.real[i]}</td><td>${fmt(S.mean[i])}</td><td class="${S.p[i] < 0.05 ? 'hit' : 'miss'}">${fp(S.p[i])}</td>`;
-    return `<tr><td>${nm}</td>${cell(SA)}${cell(SB).replace('<td class="real">', '<td class="real sep">')}<td class="sep">${now ? now.s[i] : '–'}</td></tr>`; }).join('') +
-    `<tr><td>Números redondos (múltiplos de 10)</td><td class="real">${Math.round(SA.dec * 100)} %</td><td colspan="2" class="miss">no cambia al barajar</td><td class="real sep">${SB.dec == null ? '–' : Math.round(SB.dec * 100) + ' %'}</td><td colspan="2" class="miss">no cambia al barajar</td><td class="sep">–</td></tr>`;
+  const cell = (S, i, first) => `<td class="real${first}">${S.real[i]}</td>` + (S.moved[i] ? `<td>${fmt(S.mean[i])}</td><td class="${S.p[i] < 0.05 ? 'hit' : 'miss'}">${fp(S.p[i])}</td>` : `<td colspan="2" class="miss">no cambia con este barajado</td>`);
+  const pct = S => S.dec == null ? '–' : Math.round(S.dec * 100) + ' %';
+  $('tb').innerHTML = NAMES.map((nm, i) => `<tr><td>${nm}</td>${cell(SA, i, '')}${cell(SB, i, ' sep')}<td class="sep">${now ? now.s[i] : '–'}</td></tr>`).join('') +
+    `<tr><td>Números redondos (múltiplos de 10)</td><td class="real">${pct(SA)}</td><td colspan="2" class="miss">no depende del orden</td><td class="real sep">${pct(SB)}</td><td colspan="2" class="miss">no depende del orden</td><td class="sep">–</td></tr>`;
 }
 function stop() { if (timer) { clearInterval(timer); timer = null; } }
 function showReal() { stop(); draw($('cB'), KB, ident(KB.v.length)); table(null); }
-function once() { table(draw($('cB'), KB, shuffled(KB.v.length, R))); }
-function load(K) { stop(); KB = K; SB = stats(K, 20261129); $('tB').textContent = K.name; $('gB').textContent = K.name; $('mB').textContent = meta(K, SB); showReal(); }
+function once() { table(draw($('cB'), KB, order(KB, R, mode()))); }
+function setA(K) { KA = K; SA = stats(K, 20261128, mode()); $('tA').textContent = K.name; $('gA').textContent = K.name; $('mA').textContent = meta(K, SA);
+  $('iA').textContent = K.s ? 'Pase el cursor por una cuerda para ver qué servicio registra.' : 'Pase el cursor por una cuerda para ver su dato.'; draw($('cA'), K, ident(K.v.length)); if (KB) table(null); }
+function load(K) { stop(); KB = K; SB = stats(K, 20261129, mode()); $('tB').textContent = K.name; $('gB').textContent = K.name; $('mB').textContent = meta(K, SB); showReal(); }
 function pick(kind) { if (kind === 'shuf') load(reorder(MODEL, shuffled(MODEL.v.length, rng(1880)), 'Control: el modelo barajado', 'las mismas 26 cuerdas en otro orden')); else if (kind !== 'csv') load(synthetic(kind)); }
-function redraw() { draw($('cA'), MODEL, ident(MODEL.v.length)); if (KB) { if (!timer) draw($('cB'), KB, $('cB')._o || ident(KB.v.length)); } }
+function redraw() { draw($('cA'), KA, ident(KA.v.length)); if (KB && !timer) draw($('cB'), KB, $('cB')._o || ident(KB.v.length)); }
+function note() { $('nuloNote').textContent = mode() === 'grupo' ? 'Los grupos y su contenido quedan fijos; solo cambia el orden interno.' : 'Cada cuerda puede caer en cualquier grupo.'; }
+function reader(input, sel, apply) { input.onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+  rd.onload = () => { try { const K = parseCSV(String(rd.result), f.name); $('err').hidden = true; const o = sel.querySelector('[value=csv]'); o.hidden = false; o.textContent = 'Archivo: ' + K.name; sel.value = 'csv'; sel._K = K; apply(K); }
+    catch (x) { $('err').textContent = x.message; $('err').hidden = false; } };
+  rd.onerror = () => { $('err').textContent = 'No se pudo leer el archivo. Compruebe que es un CSV de texto.'; $('err').hidden = false; };
+  rd.readAsText(f); input.value = ''; }; }
 
-$('mA').textContent = meta(MODEL, SA); draw($('cA'), MODEL, ident(MODEL.v.length)); hover($('cA'), $('iA')); hover($('cB'), $('iB'));
-$('sel').onchange = e => { $('err').hidden = true; pick(e.target.value); };
+hover($('cA'), $('iA')); hover($('cB'), $('iB')); note();
+setA(MODEL); pick('plan'); $('sel').value = 'plan';
+$('selA').onchange = e => { $('err').hidden = true; setA(e.target.value === 'csv' && e.target._K ? e.target._K : MODEL); };
+$('sel').onchange = e => { $('err').hidden = true; if (e.target.value === 'csv' && e.target._K) load(e.target._K); else pick(e.target.value); };
+$('nulo').onchange = () => { note(); stop(); SA = stats(KA, 20261128, mode()); SB = stats(KB, 20261129, mode()); showReal(); };
 $('real').onclick = showReal; $('one').onclick = () => { stop(); once(); };
 $('anim').onclick = () => { stop(); let k = 0; const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm) { once(); return; } timer = setInterval(() => { if (k++ >= 40) { showReal(); return; } once(); }, 110); };
-$('file').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
-  rd.onload = () => { try { const K = parseCSV(String(rd.result), f.name); $('err').hidden = true; const o = $('sel').querySelector('[value=csv]'); o.hidden = false; o.textContent = 'Archivo: ' + K.name; $('sel').value = 'csv'; load(K); }
-    catch (x) { $('err').textContent = x.message; $('err').hidden = false; } };
-  rd.onerror = () => { $('err').textContent = 'No se pudo leer el archivo. Compruebe que es un CSV de texto.'; $('err').hidden = false; };
-  rd.readAsText(f); };
-pick('plan'); $('sel').value = 'plan';
+reader($('fileA'), $('selA'), setA); reader($('file'), $('sel'), load);
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
 new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
