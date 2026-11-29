@@ -26,3 +26,9 @@ Claude (Anthropic), usado a través de Claude Code en el equipo de Daniel Castib
 
 ## Autorización
 Daniel Castiblanco confirmó el 28 nov 2026 que el uso de IA sobre el corpus es válido en la hackatón.
+
+## Sábado 28 por la noche (tras la mentoría)
+- Con la misma herramienta se escribieron la firma del modelo de Huánuco (`PROTOCOL.md` v9 y v10), `scripts/huanuco.py`, `scripts/motivos.py`, el simulador (`tool/simulador.html`) y la verificación de las sumas del modelo.
+- Cinco líneas exploratorias (`lab/`) las ejecutaron instancias independientes de la IA, cada una con su regla escrita antes de correrla sobre el corpus. Una sexta buscó bibliografía en la web, sin acceso al corpus.
+- Otra instancia independiente auditó el resultado de los motivos y obligó a rebajarlo (`lab/auditoria_motivos.md`).
+- El corpus no se envió a ningún servicio externo distinto de la propia herramienta de IA, cuyo uso sobre el corpus confirmó Daniel.
