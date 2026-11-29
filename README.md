@@ -1,6 +1,6 @@
 # Ch'eqaq Yupay: ¿patrón o azar?
 
-Hackatón QUIPU, 27–29 de noviembre de 2026. Equipo: Daniel Castiblanco (Colombia) y John Fallas (Costa Rica).
+Hackatón QUIPU, 27–29 de noviembre de 2026. Equipo: Daniel Castiblanco (Colombia) y John Fallas (Costa Rica). 
 
 *Ch'eqaq yupay* quiere decir «cuenta de la verdad» en quechua.
 
