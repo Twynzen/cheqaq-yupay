@@ -32,3 +32,6 @@ Daniel Castiblanco confirmó el 28 nov 2026 que el uso de IA sobre el corpus es 
 - Cinco líneas exploratorias (`lab/`) las ejecutaron instancias independientes de la IA, cada una con su regla escrita antes de correrla sobre el corpus. Una sexta buscó bibliografía en la web, sin acceso al corpus.
 - Otra instancia independiente auditó el resultado de los motivos y obligó a rebajarlo (`lab/auditoria_motivos.md`).
 - El corpus no se envió a ningún servicio externo distinto de la propia herramienta de IA, cuyo uso sobre el corpus confirmó Daniel.
+
+## Domingo 29 (adicional)
+- Con la misma herramienta se escribió el juego `juego/index.html`. No usa datos del corpus: solo las tres sumas del modelo de Huánuco, que ya estaban publicadas en este repositorio. No cambia ningún resultado.

@@ -23,6 +23,12 @@ O abra `tool/simulador.html` con doble clic. No necesita instalar nada ni tener 
 
 La página solo trae el modelo, que es público, y datos inventados. Un archivo cargado se lee en el navegador y no sale del equipo.
 
+## Adicional: un juego para entenderlo
+
+**Tambo Quipucamayoc:** https://twynzen.github.io/cheqaq-yupay/juego/
+
+Usted atiende un tambo y lleva la cuenta con nudos: anota lo que entra y lo que sale, y al final se comprueba si las sumas de cada grupo cuadran, igual que en el modelo de Huánuco. Se añadió a última hora y no forma parte del análisis; el detalle está en `juego/README.md`.
+
 ## Resultados
 
 El detalle, con lo que no se sostuvo, está en `RESULTADOS.md`.
@@ -81,6 +87,7 @@ Las salidas van a `reports/private/`, fuera de git.
 | Ruta | Contenido |
 |---|---|
 | `tool/simulador.html` | El simulador, autónomo |
+| `juego/` | Adicional: juego de gestión de un tambo con quipu, añadido a última hora |
 | `RESULTADOS.md` | Resultados, lo que no se sostuvo y lo que corrigieron las auditorías |
 | `JUSTIFICACION.md` | Por qué se eligió cada cosa (incluido el 999), con la evidencia y lo que no pudimos justificar |
 | `RESUMEN.md` | Explicación para público general |
