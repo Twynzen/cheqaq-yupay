@@ -193,3 +193,15 @@ Se reporta además su procedencia. El ranking es descriptivo.
 - **Nivel 1 (qué quipus son compatibles).** Fichas con q < 0,05 en Z. Se reporta el agregado real frente al azar por componente y por procedencia.
 - **Nivel 2 (cinco candidatos).** Entre las fichas arqueológicas con q < 0,05, se ordena por: (1) número de componentes con p < 0,05, de 3 a 0; (2) DEC de mayor a menor; (3) Z. Un quipu aparece una vez (su mejor ficha).
 - **Qué no afirma.** Un parecido es una estructura compatible con el género del modelo, no una lectura del quipu. No se buscan los totales 2.000 y 1.880 ni se fuerza la simetría: el propio modelo es asimétrico (700 frente a 580).
+
+## v10 — Motivos del modelo de Huánuco (sábado 28, noche; post hoc, tras v9)
+- **Por qué.** El modelo es el único registro del reto donde cada cuerda tiene un texto al lado (la visita de 1549). Si su «gramática» aparece en quipus arqueológicos más que por azar, el modelo sugiere cómo leer esos pasajes. Esta sección fija los motivos **antes de buscarlos en el corpus**. Es posterior a v9 y se declara post hoc.
+- **Motivos.** Ventanas de cuatro cuerdas seguidas del mismo grupo, todas con valor conocido y mayor que cero. Se leen del modelo, no del corpus.
+  1. **AABB, dos parejas:** v1 = v2, v3 = v4 y v1 ≠ v3. En el modelo: 150, 150, 200, 200 (yanaconas y mitmas).
+  2. **ABAB, alternancia:** v1 = v3, v2 = v4 y v1 ≠ v2. En el modelo: 120, 60, 120, 60 (oro, plata, plumas, miel).
+  3. **CAB, cabeza e iguales:** v1 > v2 y v2 = v3 = v4. En el modelo: 240, 40, 40, 40 (pastores y productores).
+- **Azar.** El mismo de v9: cuerdas completas barajadas dentro de la ficha, grupos fijos, B = 999, semilla 20261129.
+- **Estadísticos.** Por motivo, el número de ventanas en la ficha. Por ficha, M = suma de los z de los tres motivos; p por permutación, (k+1)/(B+1), a una cola; BH con q = 0,05 sobre las fichas evaluables de v9.
+- **Control.** El modelo con sus siete grupos.
+- **Reporte.** Agregado real frente al azar por motivo; fichas con q < 0,05; cuántas tienen los tres motivos; cruce con los candidatos de v9; conteo por procedencia.
+- **Qué no afirma.** Un motivo compartido es una forma compatible con la del modelo. No dice que esas cuerdas cuenten yanaconas ni pastores.
